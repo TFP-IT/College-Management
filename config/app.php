@@ -7,20 +7,27 @@ $host_type = ($https === 'on' || $https === '1') ? 'https://' : 'http://';
 $server_host = $hostname ? explode(':', $hostname)[0] : null;
 $is_local_host = in_array($server_host, ['127.0.0.1', 'localhost'], true);
 $is_builtin_php_server = PHP_SAPI === 'cli-server';
+$script_filename = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME'] ?? '');
+// Document root is public/ (nginx on the live server, or a properly set up Apache):
+// the request lands on public/index.php and assets are already at the web root.
+$served_from_public = str_ends_with($script_filename, '/public/index.php');
 
-// CLI context (artisan, composer, `config:cache`): there is no request to read the
-// path from, so take ASSET_URL from .env. Without this, `php artisan optimize` on
-// the server caches an empty asset URL and every CSS/JS/image link loses /public.
-if ($hostname === null) {
+// Where asset() points. An explicit ASSET_URL in .env always wins.
+if (env('ASSET_URL')) {
     $asset_url = env('ASSET_URL');
 } elseif (
-    // Valet or Laravel's built-in server: assets are served from the web root.
+    // CLI (artisan, `config:cache`), Valet, Laravel's built-in server, or document
+    // root = public/: assets are served from the web root.
+    $hostname === null ||
+    $served_from_public ||
     $is_local_host ||
     $is_builtin_php_server ||
     ($script_name !== '' && str_contains($script_name, 'valet/'))
 ) {
     $asset_url = null;
 } else {
+    // Shared hosting with the project folder as document root: the root index.php
+    // forwards to public/, so assets live under /public.
     $asset_url = str_replace('index.php', '', $script_name).'public';
 }
 
