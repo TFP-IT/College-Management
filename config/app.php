@@ -8,9 +8,13 @@ $server_host = $hostname ? explode(':', $hostname)[0] : null;
 $is_local_host = in_array($server_host, ['127.0.0.1', 'localhost'], true);
 $is_builtin_php_server = PHP_SAPI === 'cli-server';
 
-// Check if it is valet server, Laravel inbuilt server, or CLI context.
-if (
-    $hostname === null ||
+// CLI context (artisan, composer, `config:cache`): there is no request to read the
+// path from, so take ASSET_URL from .env. Without this, `php artisan optimize` on
+// the server caches an empty asset URL and every CSS/JS/image link loses /public.
+if ($hostname === null) {
+    $asset_url = env('ASSET_URL');
+} elseif (
+    // Valet or Laravel's built-in server: assets are served from the web root.
     $is_local_host ||
     $is_builtin_php_server ||
     ($script_name !== '' && str_contains($script_name, 'valet/'))
