@@ -739,3 +739,55 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
     .poster-play { animation: none; }
     .media-track { scroll-behavior: auto; }
 }
+
+/* ── Portrait tablets (iPad mini to Pro 13"): one centred column, stats in view ──
+   Keep this block after the width breakpoints above, which it overrides. */
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
+    .hero { min-height: calc(100svh - 118px); align-items: center; padding: calc(var(--header-h) + 16px) 0 60px; }
+    .hero-scroll { display: none; }
+    .hero-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 36px; text-align: center; }
+    .hero-eyebrow { margin-bottom: 20px; }
+    .hero-title { font-size: clamp(3.3rem, 8vw, 5.2rem); margin-bottom: 20px; }
+    .hero-sub { max-width: 600px; margin: 0 auto 20px; font-size: 1.08rem; line-height: 1.65; }
+    .hero-meta { justify-content: center; margin-bottom: 20px; }
+    .hero-levels { justify-content: center; }
+    .hero-levels li { flex: 0 1 auto; text-align: left; }
+
+    .hero-app-col { margin-top: 0; gap: 22px; }
+    .hero-stores { order: 0; }
+    .hero-devices { width: 460px; height: 500px; zoom: .92; }
+    .hero-devices .phone { width: 226px; height: 466px; border-radius: 42px; }
+    .hero-devices .phone--front { left: 4%; top: 36px; }
+    .hero-devices .phone--back { right: 4%; top: 0; }
+    .hero-devices-glow { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
+    .toast--hero-1 { left: -6%; bottom: 18%; }
+    .toast--hero-2 { right: -4%; top: 16%; }
+    .hero-devices .toast { text-align: left; }
+    .hero-stores .store-badge { flex: 0 0 auto; }
+    .hero-stores .store-badge small { white-space: nowrap; }
+
+    .trust { margin-top: -40px; }
+    .trust-grid { grid-template-columns: repeat(5, 1fr); }
+    .trust-item { padding: 20px 6px; border: 0; }
+    .trust-item:nth-child(odd):not(:last-child) { border-right: 0; }
+    .trust-item:nth-child(5) { grid-column: auto; }
+    .trust-item + .trust-item::before { display: block; }
+    .trust-value { font-size: 1.8rem; }
+    .trust-label { font-size: .74rem; }
+}
+/* Less height: smaller phones */
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 1339px) and (orientation: portrait) { .hero-devices { zoom: .8; } }
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 1239px) and (orientation: portrait) {
+    .hero-inner { gap: 28px; }
+    .hero-title { font-size: clamp(3rem, 7.4vw, 4.4rem); }
+    .hero-devices { zoom: .66; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (max-height: 1139px) and (orientation: portrait) {
+    .hero { padding-bottom: 52px; }
+    .hero-inner { gap: 20px; }
+    .hero-eyebrow, .hero-title { margin-bottom: 14px; }
+    .hero-sub { margin-bottom: 16px; font-size: 1rem; }
+    .hero-meta, .hero-stores p { display: none; }
+    .hero-app-col { gap: 14px; }
+    .hero-devices { zoom: .52; }
+}
