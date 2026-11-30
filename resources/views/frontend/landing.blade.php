@@ -11,6 +11,10 @@
     $collegeHref = $app['play_store'];
 @endphp
 
+@push('preloader')
+    @include('frontend.landing.sections._intro')
+@endpush
+
 @push('styles')
     <link rel="preload" as="image" href="{{ asset('frontend/mcc/img/hero-poster.webp') }}" type="image/webp" fetchpriority="high">
     <link rel="stylesheet" href="{{ $ver('frontend/mcc/css/landing.css') }}">
@@ -19,7 +23,6 @@
 @endpush
 
 @section('content')
-    @include('frontend.landing.sections._intro')
     @include('frontend.landing.sections._hero')
     @include('frontend.landing.sections._trust')
     @include('frontend.landing.sections._paths')

@@ -66,6 +66,7 @@
     @stack('head')
 </head>
 <body class="{{ $isLanding ? 'page-landing' : 'page-inner' }}">
+    @stack('preloader')
     <a class="skip-link" href="#main">Skip to content</a>
 
     {{-- ── Header ─────────────────────────────────────────────── --}}

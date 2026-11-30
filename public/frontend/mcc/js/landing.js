@@ -45,7 +45,7 @@
     /* ── Hero entrance ────────────────────────────────────────────── */
     var hero = $('[data-hero]');
     if (hero) {
-        var start = root.classList.contains('intro-play') ? 1.15 : 0.1;
+        var start = 0.1;
         var title = $('.hero-title', hero);
         if (title) title.style.setProperty('--d', start + 0.05 + 's');
         $$('[data-hero-item]', hero).forEach(function (el, i) {
@@ -55,8 +55,9 @@
         $$('[data-hero-card]', hero).forEach(function (el, i) {
             el.style.setProperty('--d', (start + 0.55 + i * 0.15) + 's');
         });
-        requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-go'); }); });
-        setTimeout(function () { var intro = $('.mc-intro'); if (intro) intro.remove(); }, 2200);
+        var enter = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-go'); }); }); };
+        if (window.mcIntroPending) document.addEventListener('mc:intro-done', enter, { once: true });
+        else enter();
     }
 
     /* ── Hero video: only on capable, non-data-saving, wider screens ─ */
