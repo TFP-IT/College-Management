@@ -260,7 +260,6 @@ return [
             ['image' => 'campus/indoor-pool-1',       'cat' => 'games',                        'title' => 'Pool table, indoor games zone'],
             ['image' => 'campus/football-2',          'cat' => 'sports',                       'title' => 'Football on the sports ground'],
             ['image' => 'campus/computer-lab-1',      'cat' => 'classrooms',                   'title' => 'Hands-on computer practice'],
-            ['image' => 'campus/picnic-guests',       'cat' => 'trips',      'size' => 'tall', 'title' => 'Annual picnic with guests'],
             ['image' => 'campus/pitha-utshob-1',      'cat' => 'festivals',                    'title' => 'Students at Pitha Utshob'],
             ['image' => 'campus/cricket-team',        'cat' => 'sports',     'size' => 'wide', 'title' => 'MCC girls’ cricket team'],
             ['image' => 'campus/indoor-carrom',       'cat' => 'games',                        'title' => 'Carrom board'],
