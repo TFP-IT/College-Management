@@ -11,39 +11,49 @@
 /* ── Intro loader (once per session, see sections/_intro.blade.php) ───── */
 .mc-intro { display: none; }
 .intro-play .mc-intro {
-    display: block; position: fixed; inset: 0; z-index: 3000; touch-action: none;
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 3000; touch-action: none;
+    text-align: center; color: #fff;
     animation: mc-intro-failsafe 0s 6s forwards; /* never trap the page */
 }
 .mc-intro.is-done { pointer-events: none; }
-.mc-intro-panel {
-    position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff;
-    background: radial-gradient(70% 60% at 50% 44%, #571A17 0%, var(--mc-brand-900) 72%);
-    transition: translate .85s var(--ease-in-out) .15s;
-}
-.mc-intro-panel::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, transparent, var(--mc-gold) 30%, var(--mc-gold) 70%, transparent); }
-.mc-intro-panel--accent { background: var(--mc-brand-700); transition-delay: .25s; }
-.mc-intro-panel--accent::after { content: none; }
-.mc-intro-body, .mc-intro-foot { transition: opacity .35s ease, translate .5s var(--ease-out); }
-.mc-intro-body { display: grid; justify-items: center; gap: clamp(18px, 3.5vh, 28px); padding: 0 24px; }
+.mc-intro-bg { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 44%, #571A17 0%, var(--mc-brand-900) 72%); transition: opacity .7s ease .12s; }
+.mc-intro-body { position: relative; display: grid; justify-items: center; gap: clamp(18px, 3.5vh, 28px); padding: 0 24px; }
 .mc-intro-emblem { position: relative; display: grid; place-items: center; width: clamp(190px, 44vmin, 300px); aspect-ratio: 1; animation: mc-intro-in .7s var(--ease-out) both; }
-.mc-intro-emblem::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(212, 175, 55, .3), transparent 68%); filter: blur(14px); }
-.mc-intro-emblem svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; overflow: visible; }
-.mc-intro-track { stroke: rgba(212, 175, 55, .18); stroke-width: 1.5; }
-.mc-intro-ring { stroke: var(--mc-gold); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.mc-intro-emblem img { position: relative; width: 72%; height: auto; }
-.mc-intro-name { font-family: var(--f-display); font-weight: 600; font-size: min(2.1rem, 5.5vw); line-height: 1.15; letter-spacing: -.015em; white-space: nowrap; animation: mc-intro-in .7s var(--ease-out) .12s both; }
+.mc-intro-emblem::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(212, 175, 55, .3), transparent 68%); filter: blur(14px); transition: opacity .3s ease; }
+.mc-intro-emblem svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; overflow: visible; transition: opacity .3s ease, scale .6s var(--ease-out); }
+.mc-intro-track { stroke: rgba(212, 175, 55, .16); stroke-width: 1; }
+.mc-intro-ring { stroke: var(--mc-gold); stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.mc-intro-head { fill: #F6DF8E; transform-origin: 100px 100px; filter: drop-shadow(0 0 5px rgba(246, 223, 142, .9)); }
+.mc-intro-emblem img { position: relative; width: 72%; height: auto; transition: transform .62s cubic-bezier(.5, 0, .2, 1); }
+.mc-intro-name {
+    font-family: var(--f-display); font-weight: 600; font-size: min(2.1rem, 5.5vw); line-height: 1.15; letter-spacing: -.015em; white-space: nowrap;
+    opacity: 0; translate: 0 12px; transition: opacity .55s ease, translate .7s var(--ease-out);
+}
+.mc-intro.has-font .mc-intro-name { opacity: 1; translate: none; }
 .mc-intro-foot {
     position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom));
     display: flex; justify-content: center; align-items: center; gap: 10px;
     font-size: .74rem; font-weight: 600; letter-spacing: .06em; color: rgba(255, 255, 255, .55);
-    animation: mc-intro-fade .7s ease .3s both;
+    animation: mc-intro-fade .7s ease .3s both; transition: opacity .25s ease;
 }
 .mc-intro-foot i { width: 4px; height: 4px; border-radius: 50%; background: var(--mc-gold); }
-.mc-intro.is-done .mc-intro-body, .mc-intro.is-done .mc-intro-foot { opacity: 0; translate: 0 -22px; }
-.mc-intro.is-done .mc-intro-panel { translate: 0 -101%; }
+
+/* Exit: the backdrop clears while crest and name travel into the header */
+.mc-intro.is-done .mc-intro-bg { opacity: 0; }
+.mc-intro.is-done .mc-intro-emblem { animation: none; }
+.mc-intro.is-done .mc-intro-emblem::before { opacity: 0; }
+.mc-intro.is-done .mc-intro-emblem svg { opacity: 0; scale: 1.12; }
+.mc-intro.is-done .mc-intro-foot { animation: none; opacity: 0; }
+/* The name sets off a beat after the crest, so their paths never cross */
+.mc-intro.is-flying .mc-intro-name { translate: none; transition: transform .7s var(--ease-in-out) .14s; }
+.mc-intro.is-flying.is-name-static .mc-intro-name { opacity: 0; transition: opacity .25s ease; }
+.mc-intro.is-fading { opacity: 0; transition: opacity .4s ease; }
+html.intro-hide-crest .mc-header .mc-brand img,
+html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: mc-intro-restore 0s 6s forwards; }
 @keyframes mc-intro-in { from { opacity: 0; translate: 0 14px; scale: .96; } }
 @keyframes mc-intro-fade { from { opacity: 0; } }
 @keyframes mc-intro-failsafe { to { visibility: hidden; } }
+@keyframes mc-intro-restore { to { visibility: visible; } }
 
 /* ── Hero ────────────────────────────────────────────────────────────── */
 .hero {
