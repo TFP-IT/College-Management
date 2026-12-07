@@ -70,7 +70,7 @@ return [
         'eyebrow'  => 'Admission 2027 · Now Open',
         'line_1'   => 'From first classroom',
         'line_2'   => 'to university-ready.',
-        'subtitle' => 'A joint UK–Bangladesh institution in Savar, guiding students from Play Group to HSC since 2014, on one campus and with one standard of care.',
+        'subtitle' => 'A joint UK–Bangladesh institution in Savar, guiding students from Play Group to HSC since 2014, with one consistent standard of care.',
         'meta'     => ['College Code 1933', 'EIIN 136876', 'Savar, Dhaka'],
         'cards' => [
             'school' => [
@@ -95,7 +95,6 @@ return [
         ['value' => 1300, 'suffix' => '+', 'label' => 'Active learners',   'icon' => 'fa-children'],
         ['value' => 50,   'suffix' => '+', 'label' => 'Expert faculty',    'icon' => 'fa-chalkboard-user'],
         ['value' => 97,   'suffix' => '%', 'label' => 'HSC pass rate',     'icon' => 'fa-award'],
-        ['value' => 2,    'suffix' => '',  'label' => 'Campuses',          'icon' => 'fa-building-columns'],
     ],
 
     'school' => [
@@ -148,8 +147,8 @@ return [
         'image_alt'   => 'The Maestro Crown School & College building in Savar',
         'image_small' => 'campus/classroom-hall-2',
         'eyebrow' => 'About MCC',
-        'title'   => 'Two campuses. One mission.',
-        'body'    => 'Maestro Crown School & College was founded in 2014 as a joint venture between England and Bangladesh to bring international-standard education to Savar. What began as a single campus has grown into two campuses, more than 1,300 learners and 50+ dedicated educators, all working toward one goal: shaping confident, capable young leaders.',
+        'title'   => 'Rooted in Savar. Ready for the world.',
+        'body'    => 'Founded in 2014 as a joint venture between England and Bangladesh, Maestro Crown School & College brings an international outlook to education in Savar. Today, more than 1,300 learners and 50+ dedicated educators share one purpose: to nurture confident, capable and principled young people, from their first day of school to their HSC.',
         'quote'   => 'Shaping minds and guiding young people is one of the most powerful ways to build a nation.',
         'quote_by'   => 'Dr. Kamrul Ahsan',
         'quote_role' => 'Chairman, Maestro Crown School & College',

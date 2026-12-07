@@ -2,7 +2,7 @@
     <div class="journey-sticky">
         <div class="container">
             <header class="sec-head" data-reveal>
-                <span class="eyebrow eyebrow--light">One campus, the whole journey</span>
+                <span class="eyebrow eyebrow--light">One school, the whole journey</span>
                 <h2 class="sec-title sec-title--light" id="journey-title">From first steps to <em>first degree.</em></h2>
                 <p class="sec-sub sec-sub--light">Families stay with MCC from Play Group to HSC because every stage is designed to lead naturally into the next.</p>
             </header>

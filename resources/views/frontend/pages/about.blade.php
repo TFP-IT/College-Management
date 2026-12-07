@@ -11,7 +11,7 @@
         ['value' => 2014, 'suffix' => '',  'label' => 'Year founded', 'plain' => true],
         ['value' => 1300, 'suffix' => '+', 'label' => 'Active learners'],
         ['value' => 50,   'suffix' => '+', 'label' => 'Expert faculty'],
-        ['value' => 2,    'suffix' => '',  'label' => 'Campuses'],
+        ['value' => 97,   'suffix' => '%', 'label' => 'HSC pass rate'],
     ];
 
     $values = [
@@ -92,7 +92,7 @@
             <h2 class="sec-title" id="story-title" data-reveal>A teacher’s dream, <em>a nation’s future</em></h2>
             <div class="prose">
                 <p class="lead-p" data-reveal>Maestro Crown School & College began with a simple conviction from our founder, Dr. Kamrul Ahsan: shaping minds and guiding young people is one of the most powerful ways to build a nation.</p>
-                <p data-reveal>Our voyage began on 15 June 2014, as a joint venture between England and Bangladesh. Since then MCC has grown from a single campus into two, welcoming more than 1,300 learners from Play Group to Class XII. Our teachers combine an international approach with full compliance with the national board curriculum.</p>
+                <p data-reveal>Our voyage began on 15 June 2014, as a joint venture between England and Bangladesh. Since then MCC has grown steadily, and today welcomes more than 1,300 learners from Play Group to Class XII. Our teachers combine an international approach with full compliance with the national board curriculum.</p>
                 <p data-reveal>Today we remain committed to the same promise we made on day one: a disciplined, transparent and caring place to learn, where academic excellence and moral integrity grow side by side.</p>
             </div>
         </div>
