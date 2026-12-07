@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('title', 'Contact Us | Maestro Crown School & College, Savar')
-@section('meta_description', 'Contact Maestro Crown School & College, 107/2 Dogormura, Radio Colony, Dhaka–Aricha Highway, Savar, Dhaka 1343. Phone +880 1335-252581, email admin@maestrocrown.edu.bd.')
+@section('meta_description', 'Contact Maestro Crown School & College, 107/2 Dogormura, Radio Colony, Dhaka–Aricha Highway, Savar, Dhaka 1343. Phone +880 1335-252581, email info@maestrocrown.edu.bd.')
 
 @php
     $ver = fn (string $path) => asset($path) . '?v=' . (@filemtime(public_path($path)) ?: '1');
@@ -32,7 +32,7 @@
         ['label' => 'Call ' . $c['phone'], 'href' => $c['phone_href'], 'icon' => 'fa-phone', 'style' => 'primary'],
         ['label' => 'Get directions', 'href' => $c['map_link'], 'icon' => 'fa-diamond-turn-right', 'style' => 'outline', 'external' => true],
     ],
-    'media'   => ['type' => 'collage', 'images' => ['campus/campus-front', 'campus/students-3']],
+    'media'   => ['type' => 'collage', 'images' => ['campus/contact-hero-1', 'campus/contact-hero-2']],
 ])
 
 {{-- Contact cards --}}

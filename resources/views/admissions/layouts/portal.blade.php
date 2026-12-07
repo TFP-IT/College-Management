@@ -112,7 +112,7 @@
             </div>
             <div class="flex items-center space-x-6">
                 <span>Admissions Hotline: <strong class="text-slate-800">+880 1700-000000</strong></span>
-                <span>Support: <strong class="text-slate-800">admissions@mcc.edu.bd</strong></span>
+                <span>Support: <strong class="text-slate-800">info@maestrocrown.edu.bd</strong></span>
             </div>
         </div>
     </footer>
