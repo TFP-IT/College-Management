@@ -146,11 +146,11 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
 /* ── Trust strip ─────────────────────────────────────────────────────── */
 .trust { position: relative; z-index: 3; margin-top: -48px; }
 .trust-grid {
-    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+    list-style: none; display: grid; grid-template-columns: repeat(5, 1fr);
     background: #fff; border-radius: var(--r-lg); border: 1px solid var(--mc-line); box-shadow: var(--shadow-md);
     overflow: hidden;
 }
-.trust-item { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 28px 12px; position: relative; }
+.trust-item { display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 28px 12px; position: relative; }
 .trust-item + .trust-item::before { content: ''; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: var(--mc-line); }
 .trust-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--mc-gold-tint); color: var(--mc-gold-600); margin-bottom: 8px; transition: transform .5s var(--ease-out); }
 .trust-item:hover .trust-icon { transform: translateY(-4px) rotate(-8deg); }
@@ -630,6 +630,7 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
     .trust-item { border-top: 1px solid var(--mc-line); }
     .trust-item:nth-child(-n+2) { border-top: 0; }
     .trust-item:nth-child(odd):not(:last-child) { border-right: 1px solid var(--mc-line); }
+    .trust-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .paths-tabs button { padding: 10px 14px; font-size: .92rem; }
     .paths-tabs button small { display: none; }
     .paths-tabs button i { grid-row: auto; }
@@ -764,8 +765,9 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
     .hero-stores .store-badge small { white-space: nowrap; }
 
     .trust { margin-top: -40px; }
-    .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    .trust-grid { grid-template-columns: repeat(5, 1fr); }
     .trust-item { padding: 20px 6px; border: 0; }
+    .trust-item:last-child:nth-child(odd) { grid-column: auto; }
     .trust-item:nth-child(odd):not(:last-child) { border-right: 0; }
     .trust-item + .trust-item::before { display: block; }
     .trust-value { font-size: 1.8rem; }

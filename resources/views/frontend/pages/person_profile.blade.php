@@ -6,20 +6,27 @@
     $isStaff = $group === 'staff';
     $listRoute = $isStaff ? 'frontend.staff_info' : 'frontend.teacher_info';
     $listLabel = $isStaff ? 'Staff' : 'Teachers';
-    $hasVideo = !empty($p['video']) && file_exists(public_path($p['video']));
     $dept = $p['department'] ?? null;
     $photo = $p['photo'] ?? $p['poster'] ?? null;
     $hasPoster = !empty($photo);
     $icon = $dept ? config('faculty.department_icons.' . $dept, 'fa-user') : ($isStaff ? 'fa-id-badge' : 'fa-chalkboard-user');
     $words = preg_split('/\s+/', trim($p['name']));
     $last = array_pop($words);
-    $firstSentence = $p['lead'] ?? (!empty($p['bio']) ? \Illuminate\Support\Str::limit($p['bio'], 160) : $p['role'] . ' at Maestro Crown School & College, Savar.');
+    $firstName = trim(preg_replace('/^(Md|Mohammad)\.?\s+/i', '', $p['name']));
+    $subjects = $p['subjects'] ?? [];
+    $education = $p['education'] ?? [];
+    $career = $p['career'] ?? [];
+    $years = $p['experience_years'] ?? null;
+    $phone = $p['phone'] ?? null;
+    $tel = $phone ? 'tel:' . preg_replace('/[^\d+]/', '', $phone) : null;
+    $lead = $p['lead'] ?? ($p['role'] . ' at Maestro Crown School & College, Savar.');
+
     $facts = array_values(array_filter([
-        $dept ? ['icon' => $icon, 'label' => 'Department', 'value' => $dept] : ['icon' => $icon, 'label' => 'Role', 'value' => $p['role']],
-        !empty($p['subjects']) ? ['icon' => 'fa-book-open', 'label' => count($p['subjects']) > 1 ? 'Subjects' : 'Subject', 'value' => implode(' · ', $p['subjects'])] : null,
-        !empty($p['education'][0]) ? ['icon' => 'fa-building-columns', 'label' => 'Studied at', 'value' => $p['education'][0]['institution']] : null,
-        !empty($p['experience']) ? ['icon' => 'fa-briefcase', 'label' => 'Previously', 'value' => $p['experience']] : null,
-        !empty($p['alumnus']) ? ['icon' => 'fa-graduation-cap', 'label' => 'MCC connection', 'value' => 'Alumnus (SSC & HSC)'] : null,
+        ['icon' => 'fa-id-badge', 'label' => 'Designation', 'value' => $p['role']],
+        $subjects ? ['icon' => 'fa-book-open', 'label' => count($subjects) > 1 ? 'Subjects' : 'Subject', 'value' => implode(' · ', $subjects)]
+                  : ($dept ? ['icon' => $icon, 'label' => 'Department', 'value' => $dept] : null),
+        $years ? ['icon' => 'fa-briefcase', 'label' => 'Experience', 'value' => $years . '+ years of teaching'] : null,
+        $phone ? ['icon' => 'fa-phone', 'label' => 'Contact', 'value' => $phone, 'href' => $tel] : null,
     ]));
 @endphp
 
@@ -47,13 +54,13 @@
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                 <span aria-current="page">{{ $p['name'] }}</span>
             </nav>
-            <span class="eyebrow" data-reveal>{{ $p['tag'] ?? ($isStaff ? 'Our staff' : 'Meet our faculty') }}</span>
+            <span class="eyebrow" data-reveal>{{ $p['tag'] ?? ($isStaff ? 'Our staff' : 'Our faculty') }}</span>
             <h1 class="pf-name" id="pf-name" data-split>{{ implode(' ', $words) }} <em>{{ $last }}</em></h1>
             <p class="pf-role" data-reveal>{{ $p['role'] }}@if ($dept && !\Illuminate\Support\Str::contains($p['role'], $dept)) <span aria-hidden="true">·</span> {{ $dept }}@endif</p>
-            <p class="pf-lead" data-reveal>{{ $firstSentence }}</p>
+            <p class="pf-lead" data-reveal>{{ $lead }}</p>
             <div class="pf-actions" data-reveal>
-                @if ($hasVideo)
-                    <a href="#intro" class="btn btn-primary btn-lg" data-magnetic><i class="fa-solid fa-play"></i> Watch introduction</a>
+                @if ($tel)
+                    <a href="{{ $tel }}" class="btn btn-primary btn-lg" data-magnetic><i class="fa-solid fa-phone"></i> {{ $phone }}</a>
                 @endif
                 <a href="{{ route($listRoute) }}" class="btn btn-outline btn-lg"><i class="fa-solid fa-arrow-left"></i> All {{ strtolower($listLabel) }}</a>
             </div>
@@ -66,8 +73,12 @@
                 @include('frontend.partials.portrait', ['name' => $p['name'], 'class' => 'portrait--hero'])
             @endif
             <figcaption class="pf-portrait-card">
-                <span class="tp-card-icon"><i class="fa-solid {{ $icon }}"></i></span>
-                <span><strong>{{ $dept ?? ($isStaff ? 'Our staff' : 'Our faculty') }}</strong>Maestro Crown School &amp; College</span>
+                <span class="tp-card-icon"><i class="fa-solid {{ $years ? 'fa-briefcase' : $icon }}"></i></span>
+                @if ($years)
+                    <span><strong>{{ $years }}+ years</strong>of teaching experience</span>
+                @else
+                    <span><strong>{{ $dept ?? ($isStaff ? 'Our staff' : 'Our faculty') }}</strong>Maestro Crown School &amp; College</span>
+                @endif
             </figcaption>
         </figure>
     </div>
@@ -80,59 +91,77 @@
             @foreach ($facts as $f)
                 <li data-reveal>
                     <span class="tp-fact-icon"><i class="fa-solid {{ $f['icon'] }}"></i></span>
-                    <span><small>{{ $f['label'] }}</small><strong>{{ $f['value'] }}</strong></span>
+                    <span><small>{{ $f['label'] }}</small>
+                        @if (!empty($f['href']))<a href="{{ $f['href'] }}" class="tp-fact-link">{{ $f['value'] }}</a>@else<strong>{{ $f['value'] }}</strong>@endif
+                    </span>
                 </li>
             @endforeach
         </ul>
     </div>
 </section>
 
-{{-- ── Introduction: video (or photo) + about ───────────── --}}
-<section class="tp-intro section-pad" id="intro" aria-labelledby="tp-about-title">
-    <div class="container tp-intro-grid">
-        <div class="tp-media" data-reveal>
-            @if ($hasVideo)
-                <div class="tp-player">
-                    <video controls playsinline preload="none"
-                           poster="{{ asset('frontend/mcc/img/' . ($p['poster'] ?? $photo) . '.webp') }}"
-                           aria-label="Introduction video: {{ $p['name'] }}">
-                        <source src="{{ asset($p['video']) }}" type="video/mp4">
-                    </video>
-                </div>
-                <p class="tp-media-note"><i class="fa-solid fa-video"></i> Introduction video · {{ $p['name'] }}</p>
-            @elseif ($hasPoster)
-                <div class="tp-player tp-player--image">
-                    @include('frontend.landing.partials._img', ['name' => $photo, 'alt' => $p['name'], 'sizes' => '(max-width: 1023px) 90vw, 420px'])
-                </div>
-            @else
-                <div class="tp-player tp-player--image">
-                    @include('frontend.partials.portrait', ['name' => $p['name'], 'class' => 'portrait--hero tp-portrait-ph'])
-                </div>
+{{-- ── Profile: at a glance + about ─────────────────────── --}}
+<section class="tp-profile section-pad" id="about" aria-labelledby="tp-about-title">
+    <div class="container pf-bio-grid">
+        <aside class="pf-glance tp-glance" data-reveal>
+            <h2>At a glance</h2>
+            <dl>
+                <div><dt>Designation</dt><dd>{{ $p['role'] }}</dd></div>
+                @if ($dept)<div><dt>Department</dt><dd>{{ $dept }}</dd></div>@endif
+                @if ($subjects)<div><dt>Teaches</dt><dd>{{ implode(', ', $subjects) }}</dd></div>@endif
+                @if ($years)<div><dt>Experience</dt><dd>{{ $years }}+ years</dd></div>@endif
+                @if (!empty($education[0]))<div><dt>Highest qualification</dt><dd>{{ $education[0]['degree'] }}@if (!empty($education[0]['institution']))<span class="tp-glance-sub">{{ $education[0]['institution'] }}</span>@endif</dd></div>@endif
+                @if ($phone)<div><dt>Contact</dt><dd><a href="{{ $tel }}" class="tp-glance-phone">{{ $phone }}</a></dd></div>@endif
+            </dl>
+            @if ($tel)
+                <a href="{{ $tel }}" class="btn btn-primary tp-glance-cta"><i class="fa-solid fa-phone"></i> Call {{ \Illuminate\Support\Str::before($firstName, ' ') ?: $firstName }}</a>
             @endif
-        </div>
+        </aside>
 
-        <article class="tp-about">
+        <article class="pf-article tp-article">
             <span class="eyebrow" data-reveal>About</span>
             <h2 class="sec-title" id="tp-about-title" data-reveal>Meet <em>{{ $p['name'] }}</em></h2>
+
             @if (!empty($p['bio']))
                 <p class="tp-bio" data-reveal>{{ $p['bio'] }}</p>
             @else
-                <p class="tp-bio" data-reveal>{{ $p['name'] }} is {{ \Illuminate\Support\Str::startsWith(strtolower($p['role']), ['a', 'e', 'i', 'o', 'u']) ? 'an' : 'a' }} {{ $p['role'] }} at Maestro Crown School &amp; College{{ $dept && !$isStaff ? ', in the ' . $dept . ' department' : '' }}.</p>
-                <p class="tp-soon" data-reveal><i class="fa-solid fa-clock"></i> {{ $hasPoster ? 'A detailed profile is coming soon.' : 'A detailed profile with photo and introduction is coming soon.' }}</p>
+                <p data-reveal>{{ $p['name'] }} is {{ \Illuminate\Support\Str::startsWith(strtolower($p['role']), ['a', 'e', 'i', 'o', 'u']) ? 'an' : 'a' }} {{ $p['role'] }} at Maestro Crown School &amp; College{{ $dept && !$isStaff ? ', in the ' . $dept . ' department' : '' }}.</p>
+                <p class="tp-soon" data-reveal><i class="fa-solid fa-clock"></i> A detailed profile is coming soon.</p>
             @endif
 
-            @if (!empty($p['education']))
+            @if (!empty($p['philosophy']))
+                <blockquote class="pf-pull" data-reveal>
+                    <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+                    <p>{{ $p['philosophy'] }}</p>
+                    <cite>{{ $p['name'] }} · Teaching philosophy</cite>
+                </blockquote>
+            @endif
+
+            @if ($education)
                 <div class="tp-block" data-reveal>
                     <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
                     <ol class="tp-timeline">
-                        @foreach ($p['education'] as $e)
-                            <li><strong>{{ $e['degree'] }}</strong><span>{{ $e['institution'] }}</span></li>
+                        @foreach ($education as $e)
+                            <li><strong>{{ $e['degree'] }}</strong>@if (!empty($e['institution']))<span>{{ $e['institution'] }}</span>@endif</li>
                         @endforeach
                     </ol>
                 </div>
             @endif
 
-            @if (!empty($p['experience']))
+            @if (count($career) > 1 || (count($career) === 1 && $career[0]['period'] !== 'Present'))
+                <div class="tp-block" data-reveal>
+                    <h3><i class="fa-solid fa-briefcase"></i> Career</h3>
+                    <ol class="tp-timeline tp-timeline--career">
+                        @foreach ($career as $c)
+                            <li>
+                                <span class="tp-period">{{ $c['period'] }}</span>
+                                <strong>{{ $c['role'] }}</strong>
+                                <span>{{ $c['place'] }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+            @elseif (!$career && !empty($p['experience']))
                 <div class="tp-block" data-reveal>
                     <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
                     <ol class="tp-timeline">
@@ -142,10 +171,10 @@
                 </div>
             @endif
 
-            @if (!empty($p['subjects']))
+            @if ($subjects)
                 <div class="tp-block" data-reveal>
                     <h3><i class="fa-solid fa-book-open"></i> Teaches</h3>
-                    <ul class="tp-chips">@foreach ($p['subjects'] as $s)<li>{{ $s }}</li>@endforeach</ul>
+                    <ul class="tp-chips">@foreach ($subjects as $s)<li>{{ $s }}</li>@endforeach</ul>
                 </div>
             @endif
         </article>

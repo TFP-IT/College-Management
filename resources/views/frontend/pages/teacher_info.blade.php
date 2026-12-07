@@ -7,8 +7,6 @@
     $ver = fn (string $path) => asset($path) . '?v=' . (@filemtime(public_path($path)) ?: '1');
     $leaders = collect(config('faculty.leadership', []));
     $depts = $people->pluck('department')->filter()->unique()->values();
-    $withVideo = $people->filter(fn ($p) => !empty($p['video']))->count();
-    $heroImgs = $people->map(fn ($p) => $p['photo'] ?? $p['poster'] ?? null)->filter()->values();
 @endphp
 
 @push('styles')
@@ -22,8 +20,8 @@
     'eyebrow' => 'Our teachers',
     'title'   => 'Teachers who know <em>every student by name</em>',
     'lead'    => 'Meet the educators behind our classrooms and labs: subject experts from Bangladesh’s leading universities, who care about character as much as results.',
-    'chips'   => array_values(array_filter([$people->count() . ' lecturers', $withVideo ? $withVideo . ' video introductions' : null, $depts->implode(' · ')])),
-    'media'   => ['type' => 'collage', 'images' => [$heroImgs[0] ?? 'campus/classroom-exam', $heroImgs[3] ?? 'campus/computer-lab-3']],
+    'chips'   => [$people->count() . ' lecturers', $depts->count() . ' departments', 'Graduates of Jahangirnagar, Rajshahi, Jagannath & more'],
+    'media'   => ['type' => 'collage', 'images' => ['campus/teachers-hero-1', 'campus/teachers-hero-2']],
 ])
 
 {{-- Academic leadership --}}
@@ -38,6 +36,9 @@
                     <strong>{{ $l['name'] }}</strong>
                     <span class="lead-role">{{ $l['role'] }}, Maestro Crown School &amp; College</span>
                     @if (!empty($l['quote']))<span class="lead-quote">“{{ $l['quote'] }}”</span>@endif
+                    @if (!empty($l['credentials']))
+                        <span class="lead-creds">@foreach ($l['credentials'] as $c)<span>{{ $c }}</span>@endforeach</span>
+                    @endif
                 </span>
                 <span class="lead-cta">Read the Principal’s message <i class="fa-solid fa-arrow-right"></i></span>
             </a>
@@ -69,7 +70,7 @@
                 </div>
             @endforeach
         </div>
-        <p class="people-note" data-reveal><i class="fa-solid fa-circle-info"></i> Photos and detailed profiles are being added for every teacher.</p>
+        <p class="people-note" data-reveal><i class="fa-solid fa-circle-info"></i> Open any profile for education, experience and contact details. Guardians can also reach the front desk at <a href="{{ config('landing.contact.phone_href') }}">{{ config('landing.contact.phone') }}</a>.</p>
     </div>
 </section>
 

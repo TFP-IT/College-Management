@@ -91,10 +91,11 @@ return [
     ],
 
     'stats' => [
-        ['value' => 2014, 'suffix' => '',  'label' => 'Established',       'icon' => 'fa-landmark', 'plain' => true],
-        ['value' => 1300, 'suffix' => '+', 'label' => 'Active learners',   'icon' => 'fa-children'],
-        ['value' => 50,   'suffix' => '+', 'label' => 'Expert faculty',    'icon' => 'fa-chalkboard-user'],
-        ['value' => 97,   'suffix' => '%', 'label' => 'HSC pass rate',     'icon' => 'fa-award'],
+        ['value' => 2014, 'suffix' => '',  'label' => 'Established',     'icon' => 'fa-landmark', 'plain' => true],
+        ['value' => 1300, 'suffix' => '+', 'label' => 'Active learners', 'icon' => 'fa-children'],
+        ['value' => 50,   'suffix' => '+', 'label' => 'Expert faculty',  'icon' => 'fa-chalkboard-user'],
+        ['value' => 2500, 'suffix' => '+', 'label' => 'Library books',   'icon' => 'fa-book-open'],
+        ['value' => 97,   'suffix' => '%', 'label' => 'HSC pass rate',   'icon' => 'fa-award'],
     ],
 
     'school' => [
