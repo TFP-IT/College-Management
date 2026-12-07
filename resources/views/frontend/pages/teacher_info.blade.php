@@ -19,7 +19,6 @@
     'eyebrow' => 'Our teachers',
     'title'   => 'Teachers who know <em>every student by name</em>',
     'lead'    => 'Meet the educators behind our classrooms and labs: subject experts from Bangladesh’s leading universities, who care about character as much as results.',
-    'chips'   => [$people->count() . ' lecturers', $depts->count() . ' departments', 'Graduates of Jahangirnagar, Rajshahi, Jagannath & more'],
     'media'   => ['type' => 'collage', 'images' => ['campus/teachers-hero-1', 'campus/teachers-hero-2']],
 ])
 

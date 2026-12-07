@@ -6,8 +6,6 @@
 @php
     $ver = fn (string $path) => asset($path) . '?v=' . (@filemtime(public_path($path)) ?: '1');
     $mc = config('landing');
-    $total = $items->filter(fn ($i) => !empty($i->image_url))->count() + count($mc['gallery']['items']);
-    $catCount = count($mc['gallery']['categories']);
 @endphp
 
 @push('styles')
@@ -22,12 +20,11 @@
     'eyebrow' => 'Photo gallery',
     'title'   => 'Life at MCC, <em>in pictures</em>',
     'lead'    => 'Classrooms and labs, match days, Pohela Boishakh and Pitha Utshob, study tours and friendships that last. Explore the moments that make our campus feel like home.',
-    'chips'   => [$total . ' photos', $catCount . ' categories', 'Updated regularly'],
     'actions' => [
         ['label' => 'Browse photos', 'href' => '#photos', 'icon' => 'fa-arrow-down', 'style' => 'primary'],
         ['label' => 'Follow on Facebook', 'href' => $mc['contact']['facebook'], 'icon' => 'fa-brands fa-facebook-f', 'style' => 'outline', 'external' => true],
     ],
-    'media'   => ['type' => 'collage', 'images' => ['campus/boishakh-1', 'campus/cricket-team'], 'badge' => [$total, 'campus<br>moments']],
+    'media'   => ['type' => 'collage', 'images' => ['campus/boishakh-1', 'campus/cricket-team']],
 ])
 
 <section class="gallery-page section-pad" id="photos" aria-label="Photos" data-gallery data-initial="24">

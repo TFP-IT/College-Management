@@ -40,7 +40,7 @@
         ['label' => 'Apply in the app', 'href' => $app['play_store'], 'icon' => 'fa-brands fa-google-play', 'style' => 'primary', 'external' => true],
         ['label' => 'Requirements', 'href' => '#requirements', 'style' => 'outline'],
     ],
-    'media'   => ['type' => 'collage', 'images' => ['campus/admission-poster-2026-27', 'campus/students-2'], 'badge' => ['2', 'sections<br>open']],
+    'media'   => ['type' => 'collage', 'images' => ['campus/admission-hero-1', 'campus/admission-hero-2']],
 ])
 
 {{-- Choose a section --}}
