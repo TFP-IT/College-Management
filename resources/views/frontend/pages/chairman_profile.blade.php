@@ -271,7 +271,7 @@
 <section class="pf-next section-pad" aria-label="Continue reading">
     <div class="container pf-next-grid" data-stagger>
         <a href="{{ route('frontend.message_chairman') }}" class="pf-next-card" data-reveal>
-            <span class="pf-next-avatar">@include('frontend.landing.partials._img', ['name' => 'campus/chairman-face', 'alt' => '', 'sizes' => '54px'])</span>
+            <span class="pf-next-avatar">@include('frontend.landing.partials._img', ['name' => 'campus/chairman-avatar', 'alt' => '', 'sizes' => '54px'])</span>
             <span><small>Read next</small><strong>Message from the Chairman</strong></span>
             <i class="fa-solid fa-arrow-right"></i>
         </a>

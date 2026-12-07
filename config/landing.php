@@ -17,7 +17,7 @@ return [
     // Local photo fallbacks for people (used until a photo is uploaded in the CMS).
     // Drop e.g. public/frontend/mcc/img/campus/principal.jpg and it appears everywhere automatically.
     'people_photos' => [
-        'Dr. Kamrul Ahsan'   => 'campus/chairman-face',
+        'Dr. Kamrul Ahsan'   => 'campus/chairman-avatar',
         'Md. Shoeb Khan'     => 'campus/principal',
         'Md Shoeb Khan'      => 'campus/principal',
         'MD SHOEB KHAN'      => 'campus/principal',
@@ -198,7 +198,7 @@ return [
             'name'  => 'Dr. Kamrul Ahsan',
             'role'  => 'Chairman',
             'quote' => 'Shaping minds and guiding young people is one of the most powerful ways to build a nation. At MCC, every child is known, challenged and cared for.',
-            'image' => 'campus/chairman-face',
+            'image' => 'campus/chairman-avatar',
             'route' => 'frontend.message_chairman',
         ],
         [

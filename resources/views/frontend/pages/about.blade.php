@@ -247,7 +247,7 @@
         </header>
         <div class="leader-duo" data-stagger>
             <a href="{{ route('frontend.chairman_profile') }}" class="leader-tile" data-reveal>
-                @include('frontend.partials.portrait', ['name' => 'Dr. Kamrul Ahsan', 'image' => 'campus/chairman-face', 'class' => 'leader-tile-photo', 'sizes' => '120px'])
+                @include('frontend.partials.portrait', ['name' => 'Dr. Kamrul Ahsan', 'image' => 'campus/chairman-avatar', 'class' => 'leader-tile-photo', 'sizes' => '120px'])
                 <span class="leader-tile-body">
                     <small>Founder &amp; Chairman</small>
                     <strong>Dr. Kamrul Ahsan</strong>
