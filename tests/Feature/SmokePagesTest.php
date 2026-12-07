@@ -18,7 +18,7 @@ class SmokePagesTest extends TestCase
 
     public function test_public_website_pages_render(): void
     {
-        foreach (['/', '/about', '/notice', '/gallery', '/governing-body', '/teacher-information', '/administration', '/admission', '/programs', '/contact', '/academic-calendar', '/chairmans-profile', '/message-of-chairman', '/message-of-principal', '/admissions', '/admissions/track'] as $url) {
+        foreach (['/', '/about', '/notice', '/gallery', '/governing-body', '/teacher-information', '/administration', '/admission', '/programs', '/contact', '/academic-calendar', '/chairmans-profile', '/message-of-chairman', '/message-of-chief-coordinator', '/message-of-principal', '/admissions', '/admissions/track'] as $url) {
             $this->get($url)->assertStatus(200, "Page {$url} failed");
         }
     }

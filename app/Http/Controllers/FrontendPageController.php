@@ -23,6 +23,7 @@ class FrontendPageController extends Controller
 
     public function about() { return $this->pageOr('about', 'frontend.pages.about'); }
     public function messageChairman() { return $this->pageOr('message-chairman', 'frontend.pages.message_chairman'); }
+    public function messageChiefCoordinator() { return $this->pageOr('message-chief-coordinator', 'frontend.pages.message_chief_coordinator'); }
     public function messagePrincipal() { return $this->pageOr('message-principal', 'frontend.pages.message_principal'); }
 
     public function governingBody()

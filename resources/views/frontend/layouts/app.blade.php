@@ -111,8 +111,9 @@
                             <a href="{{ route('frontend.about') }}"><i class="fa-solid fa-landmark"></i> About MCC</a>
                             <a href="{{ route('frontend.governing_body') }}"><i class="fa-solid fa-sitemap"></i> Governing Body</a>
                             <a href="{{ route('frontend.chairman_profile') }}"><i class="fa-solid fa-user-tie"></i> Chairman’s Profile</a>
-                            <a href="{{ route('frontend.message_chairman') }}"><i class="fa-solid fa-quote-left"></i> Message of Chairman</a>
-                            <a href="{{ route('frontend.message_principal') }}"><i class="fa-solid fa-feather"></i> Message of Principal</a>
+                            <a href="{{ route('frontend.message_chairman') }}"><i class="fa-solid fa-quote-left"></i> Message from the Chairman</a>
+                            <a href="{{ route('frontend.message_chief_coordinator') }}"><i class="fa-solid fa-compass"></i> Message from the Chief Coordinator</a>
+                            <a href="{{ route('frontend.message_principal') }}"><i class="fa-solid fa-feather"></i> Message from the Principal</a>
                             <a href="{{ route('frontend.teacher_info') }}"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
                             <a href="{{ route('frontend.staff_info') }}"><i class="fa-solid fa-id-badge"></i> Administration</a>
                         </div>
@@ -162,8 +163,9 @@
                         <a href="{{ route('frontend.about') }}">About MCC</a>
                         <a href="{{ route('frontend.governing_body') }}">Governing Body</a>
                         <a href="{{ route('frontend.chairman_profile') }}">Chairman’s Profile</a>
-                        <a href="{{ route('frontend.message_chairman') }}">Message of Chairman</a>
-                        <a href="{{ route('frontend.message_principal') }}">Message of Principal</a>
+                        <a href="{{ route('frontend.message_chairman') }}">Message from the Chairman</a>
+                        <a href="{{ route('frontend.message_chief_coordinator') }}">Message from the Chief Coordinator</a>
+                        <a href="{{ route('frontend.message_principal') }}">Message from the Principal</a>
                         <a href="{{ route('frontend.teacher_info') }}">Teachers</a>
                         <a href="{{ route('frontend.staff_info') }}">Administration</a>
                     </div>

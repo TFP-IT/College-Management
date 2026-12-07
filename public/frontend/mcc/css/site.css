@@ -316,7 +316,7 @@ html.no-announce .mc-announce { display: none; }
     opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s;
 }
 .mc-menu a {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 12px; white-space: nowrap;
     padding: 10px 12px; border-radius: 10px;
     font-size: .88rem; font-weight: 600; color: var(--mc-ink-2); text-decoration: none;
     transition: background-color .2s, color .2s, transform .3s var(--ease-out);

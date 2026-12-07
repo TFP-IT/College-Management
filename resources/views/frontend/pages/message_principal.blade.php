@@ -26,8 +26,8 @@
 
 @section('content')
 @include('frontend.partials.page-hero', [
-    'crumbs'  => [['About', route('frontend.about')], ['Message of Principal']],
-    'eyebrow' => 'Message of Principal',
+    'crumbs'  => [['About', route('frontend.about')], ['Message from the Principal']],
+    'eyebrow' => 'Message from the Principal',
     'title'   => 'Education is the foundation of a <em>brighter future</em>',
     'lead'    => 'A message from our Principal, Md. Shoeb Khan, who brings 30 years of experience in education and academic administration to every student, parent and friend of Maestro Crown School & College.',
     'actions' => [

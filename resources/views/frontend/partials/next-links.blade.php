@@ -4,6 +4,7 @@
         ['route' => 'frontend.about',             'kicker' => 'Our story',  'title' => 'About MCC',              'avatar' => ['icon' => 'fa-landmark']],
         ['route' => 'frontend.chairman_profile',  'kicker' => 'Leadership', 'title' => 'Chairman’s Profile',     'avatar' => ['image' => 'campus/chairman-face', 'name' => 'Dr. Kamrul Ahsan']],
         ['route' => 'frontend.message_chairman',  'kicker' => 'Leadership', 'title' => 'Message from the Chairman', 'avatar' => ['image' => 'campus/chairman-face', 'name' => 'Dr. Kamrul Ahsan']],
+        ['route' => 'frontend.message_chief_coordinator', 'kicker' => 'Leadership', 'title' => 'Message from the Chief Coordinator', 'avatar' => ['image' => 'campus/chief-coordinator-face', 'name' => 'Rifatul Haque Shawon']],
         ['route' => 'frontend.message_principal', 'kicker' => 'Leadership', 'title' => 'Message from the Principal', 'avatar' => ['image' => 'campus/principal', 'name' => 'Md. Shoeb Khan']],
         ['route' => 'frontend.governing_body',    'kicker' => 'Governance', 'title' => 'Governing Body',         'avatar' => ['icon' => 'fa-sitemap']],
         ['route' => 'frontend.teacher_info',      'kicker' => 'Our people', 'title' => 'Teachers',               'avatar' => ['icon' => 'fa-chalkboard-user']],

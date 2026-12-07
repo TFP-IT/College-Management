@@ -12,8 +12,8 @@
 
 @section('content')
 @include('frontend.partials.page-hero', [
-    'crumbs'  => [['About', route('frontend.about')], ['Message of Chairman']],
-    'eyebrow' => 'Message of Chairman',
+    'crumbs'  => [['About', route('frontend.about')], ['Message from the Chairman']],
+    'eyebrow' => 'Message from the Chairman',
     'title'   => 'A message from our <em>Founder</em>',
     'lead'    => 'Why someone who dreamed of becoming a teacher built a college, and what that promise means for every student who walks through our doors.',
     'actions' => [

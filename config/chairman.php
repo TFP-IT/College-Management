@@ -20,7 +20,7 @@ return [
     'tags' => ['Tech entrepreneur', 'Global strategist', 'Educationist', 'Social reformer', 'Media personality'],
     'lead' => 'A former army officer who became a global entrepreneur. Since 2006 he has built more than 50 businesses across 14 countries, while staying committed to education, public service and the welfare of Bangladeshis at home and abroad.',
 
-    'portrait' => 'campus/chairman',
+    'portrait' => 'campus/chairman-portrait',
     'portrait_card' => 'Fellow, Royal Society of Arts (UK)',
 
     'stats' => [

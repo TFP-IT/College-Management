@@ -73,6 +73,7 @@ Route::controller(App\Http\Controllers\FrontendPageController::class)->group(fun
     Route::get('/governing-body', 'governingBody')->name('frontend.governing_body');
     Route::get('/chairmans-profile', 'chairmanProfile')->name('frontend.chairman_profile');
     Route::get('/message-of-chairman', 'messageChairman')->name('frontend.message_chairman');
+    Route::get('/message-of-chief-coordinator', 'messageChiefCoordinator')->name('frontend.message_chief_coordinator');
     Route::get('/message-of-principal', 'messagePrincipal')->name('frontend.message_principal');
     Route::get('/teacher-information', 'teacherInfo')->name('frontend.teacher_info');
     Route::get('/teacher-information/{slug}', 'teacherProfile')->where('slug', '[a-z0-9-]+')->name('frontend.teacher_profile');
