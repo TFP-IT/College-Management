@@ -121,23 +121,25 @@
     <div class="container pg-grading-grid">
         <header class="sec-head" data-reveal>
             <span class="eyebrow">Assessment</span>
-            <h2 class="sec-title" id="grading-title">National <em>grading system</em></h2>
-            <p class="sec-sub">MCC follows the standard HSC grading system of the Ministry of Education, Bangladesh. Each subject is graded on the scale below, and a student’s GPA is the average of their grade points.</p>
-            <p class="grade-pass"><i class="fa-solid fa-circle-check"></i> 33% is the minimum pass mark in every subject.</p>
+            <h2 class="sec-title" id="grading-title">SSC &amp; HSC <em>grading system</em></h2>
+            <p class="sec-sub">SSC and HSC results follow the national grading system of the Ministry of Education, Bangladesh. Every subject receives a letter grade and a grade point on the scale below, from A+ (5.00) at the top to D (1.00), the lowest passing grade.</p>
+            <div class="grade-pass-list">
+                <p class="grade-pass"><i class="fa-solid fa-circle-check"></i> <span><strong>Board examinations (SSC &amp; HSC):</strong> pass mark {{ $ac['pass_mark']['board'] }}</span></p>
+                <p class="grade-pass grade-pass--mcc"><i class="fa-solid fa-school"></i> <span><strong>MCC internal examinations:</strong> pass mark {{ $ac['pass_mark']['internal'] }}</span></p>
+            </div>
+            <p class="grade-note">A subject scored below the pass mark is graded F (fail). MCC sets a higher bar in its own examinations so that students are well prepared for the board.</p>
         </header>
-        <div class="grade-table" role="table" aria-label="HSC grading system" data-reveal>
+        <div class="grade-table" role="table" aria-label="SSC and HSC grading system" data-reveal>
             <div class="grade-row grade-row--head" role="row">
                 <span role="columnheader">Marks (%)</span>
                 <span role="columnheader">Letter grade</span>
-                <span role="columnheader">Grade point</span>
-                <span role="columnheader">Remarks</span>
+                <span role="columnheader">Grade point (GPA)</span>
             </div>
             @foreach ($ac['grading'] as $i => $g)
                 <div @class(['grade-row', 'grade-row--top' => $i === 0, 'grade-row--fail' => $g['grade'] === 'F']) role="row" style="--lvl: {{ count($ac['grading']) - 1 - $i }}">
                     <span role="cell" class="grade-marks">{{ $g['marks'] }}</span>
                     <span role="cell"><span class="grade-chip">{{ $g['grade'] }}</span></span>
                     <span role="cell" class="grade-point">{{ $g['point'] }}</span>
-                    <span role="cell" class="grade-remark">{{ $g['remark'] }}</span>
                 </div>
             @endforeach
         </div>

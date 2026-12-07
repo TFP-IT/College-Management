@@ -90,15 +90,22 @@ return [
         ],
     ],
 
-    // National HSC grading system (Ministry of Education, Bangladesh).
+    // SSC & HSC grading system (Ministry of Education, Bangladesh), as issued by the college.
+    // Both examinations use the same scale.
     'grading' => [
-        ['marks' => '80 – 100', 'grade' => 'A+', 'point' => '5.00', 'remark' => 'Outstanding'],
-        ['marks' => '70 – 79',  'grade' => 'A',  'point' => '4.00', 'remark' => 'Excellent'],
-        ['marks' => '60 – 69',  'grade' => 'A-', 'point' => '3.50', 'remark' => 'Very good'],
-        ['marks' => '50 – 59',  'grade' => 'B',  'point' => '3.00', 'remark' => 'Good'],
-        ['marks' => '40 – 49',  'grade' => 'C',  'point' => '2.00', 'remark' => 'Satisfactory'],
-        ['marks' => '33 – 39',  'grade' => 'D',  'point' => '1.00', 'remark' => 'Pass'],
-        ['marks' => '0 – 32',   'grade' => 'F',  'point' => '0.00', 'remark' => 'Fail'],
+        ['marks' => '80 – 100', 'grade' => 'A+', 'point' => '5.00'],
+        ['marks' => '70 – 79',  'grade' => 'A',  'point' => '4.00'],
+        ['marks' => '60 – 69',  'grade' => 'A−', 'point' => '3.50'],
+        ['marks' => '50 – 59',  'grade' => 'B',  'point' => '3.00'],
+        ['marks' => '40 – 49',  'grade' => 'C',  'point' => '2.00'],
+        ['marks' => '33 – 39',  'grade' => 'D',  'point' => '1.00'],
+        ['marks' => '0 – 32',   'grade' => 'F',  'point' => '0.00'],
+    ],
+
+    // Minimum marks (out of 100) to pass a subject. Board = SSC/HSC; internal = MCC's own examinations.
+    'pass_mark' => [
+        'board'    => 33,
+        'internal' => 40,
     ],
 
     /*

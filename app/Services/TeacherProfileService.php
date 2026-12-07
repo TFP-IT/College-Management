@@ -14,7 +14,6 @@ use Illuminate\Support\Facades\Schema;
  */
 class TeacherProfileService
 {
-    private const PASS_MARK = 33;
     private const MIN_FEEDBACK_RESPONSES = 5;
 
     private User $teacher;
@@ -572,12 +571,13 @@ class TeacherProfileService
         ksort($marksByExam);
         $examNames = DB::table('exam_categories')->whereIn('id', array_keys($marksByExam))->pluck('name', 'id');
 
+        $passMark = (int) config('academics.pass_mark.internal', 40); // MCC's own exams, not the board
         $byExam = collect($marksByExam)->map(fn ($marks, $examId) => [
             'exam_category_id' => (int) $examId,
             'exam' => $examNames[$examId] ?? "Exam {$examId}",
             'entries' => count($marks),
             'average' => round(array_sum($marks) / count($marks), 1),
-            'pass_rate' => round(count(array_filter($marks, fn ($m) => $m >= self::PASS_MARK)) / count($marks) * 100, 1),
+            'pass_rate' => round(count(array_filter($marks, fn ($m) => $m >= $passMark)) / count($marks) * 100, 1),
         ])->values();
 
         $improvement = null;
