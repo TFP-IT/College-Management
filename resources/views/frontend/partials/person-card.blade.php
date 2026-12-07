@@ -26,7 +26,7 @@
         @if (!empty($p['alumnus']))<span class="pc-alumni"><i class="fa-solid fa-graduation-cap"></i> MCC alumnus</span>@endif
     </span>
     <span class="pc-body">
-        <span class="pc-dept"><i class="fa-solid {{ $icon }}"></i> {{ $dept ?? ($isStaff ? 'Staff' : 'Faculty') }}</span>
+        <span class="pc-dept"><i class="fa-solid {{ $icon }}"></i> {{ $dept ?? ($isStaff ? 'Administration' : 'Faculty') }}</span>
         <h3 class="pc-name">
             @if ($href)<a href="{{ $href }}" class="pc-link">{{ $p['name'] }}</a>@else{{ $p['name'] }}@endif
         </h3>

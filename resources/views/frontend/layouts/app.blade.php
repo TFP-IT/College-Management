@@ -114,7 +114,7 @@
                             <a href="{{ route('frontend.message_chairman') }}"><i class="fa-solid fa-quote-left"></i> Message of Chairman</a>
                             <a href="{{ route('frontend.message_principal') }}"><i class="fa-solid fa-feather"></i> Message of Principal</a>
                             <a href="{{ route('frontend.teacher_info') }}"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
-                            <a href="{{ route('frontend.staff_info') }}"><i class="fa-solid fa-id-badge"></i> Staff</a>
+                            <a href="{{ route('frontend.staff_info') }}"><i class="fa-solid fa-id-badge"></i> Administration</a>
                         </div>
                     </li>
                     <li class="has-menu">
@@ -165,7 +165,7 @@
                         <a href="{{ route('frontend.message_chairman') }}">Message of Chairman</a>
                         <a href="{{ route('frontend.message_principal') }}">Message of Principal</a>
                         <a href="{{ route('frontend.teacher_info') }}">Teachers</a>
-                        <a href="{{ route('frontend.staff_info') }}">Staff</a>
+                        <a href="{{ route('frontend.staff_info') }}">Administration</a>
                     </div>
                 </details>
                 <details>

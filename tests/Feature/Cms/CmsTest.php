@@ -123,7 +123,7 @@ class CmsTest extends TestCase
         ])->assertRedirect();
 
         $this->get('/teacher-information')->assertSee('New Teacher');
-        $this->get('/staff-information')->assertDontSee('New Teacher');
+        $this->get('/administration')->assertDontSee('New Teacher');
     }
 
     public function test_public_api_returns_only_published_live_content(): void

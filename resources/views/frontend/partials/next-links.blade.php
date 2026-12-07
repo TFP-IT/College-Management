@@ -7,7 +7,7 @@
         ['route' => 'frontend.message_principal', 'kicker' => 'Leadership', 'title' => 'Message from the Principal', 'avatar' => ['image' => 'campus/principal', 'name' => 'Md. Shoeb Khan']],
         ['route' => 'frontend.governing_body',    'kicker' => 'Governance', 'title' => 'Governing Body',         'avatar' => ['icon' => 'fa-sitemap']],
         ['route' => 'frontend.teacher_info',      'kicker' => 'Our people', 'title' => 'Teachers',               'avatar' => ['icon' => 'fa-chalkboard-user']],
-        ['route' => 'frontend.staff_info',        'kicker' => 'Our people', 'title' => 'Staff',                  'avatar' => ['icon' => 'fa-id-badge']],
+        ['route' => 'frontend.staff_info',        'kicker' => 'Our people', 'title' => 'Administration',         'avatar' => ['icon' => 'fa-id-badge']],
     ];
     $academicPages = [
         ['route' => 'frontend.programs',          'kicker' => 'Academics', 'title' => 'Programs & curriculum', 'avatar' => ['icon' => 'fa-layer-group']],

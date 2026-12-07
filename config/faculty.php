@@ -5,7 +5,7 @@
 | Faculty & staff profiles (public website)
 |--------------------------------------------------------------------------
 | Single source for the Teachers / Staff pages, each person's profile page
-| (/teacher-information/{slug}, /staff-information/{slug}) and the
+| (/teacher-information/{slug}, /administration/{slug}) and the
 | "Meet our faculty" videos on the home page. Later this can move to the CMS.
 |
 | group:  teacher | staff   (department may be null when not yet known)
@@ -206,7 +206,7 @@ return [
             'video' => 'frontend/mcc/video/teachers/shoriful-islam.mp4',
         ],
 
-        // ── Administration & support staff ──
+        // ── Administration ──
         [
             'slug' => 'islamul-haque', 'photo' => 'staff/islamul-haque', 'group' => 'staff', 'name' => 'Md. Islamul Haque',
             'role' => 'Administrative & Marketing Officer', 'department' => 'Administration',
@@ -220,21 +220,6 @@ return [
         [
             'slug' => 'rupa-akter', 'photo' => 'staff/rupa-akter', 'group' => 'staff', 'name' => 'Rupa Akter',
             'role' => 'Front Desk Executive', 'department' => 'Front Office',
-            'education' => [], 'experience' => null, 'bio' => null, 'video' => null, 'poster' => null,
-        ],
-        [
-            'slug' => 'solaiman-hosen', 'photo' => 'staff/solaiman-hosen', 'group' => 'staff', 'name' => 'Md. Solaiman Hosen',
-            'role' => 'Office Assistant', 'department' => 'Support Services',
-            'education' => [], 'experience' => null, 'bio' => null, 'video' => null, 'poster' => null,
-        ],
-        [
-            'slug' => 'lucky-akter', 'photo' => 'staff/lucky-akter', 'group' => 'staff', 'name' => 'Lucky Akter',
-            'role' => 'Care Assistant (Aya)', 'department' => 'Support Services',
-            'education' => [], 'experience' => null, 'bio' => null, 'video' => null, 'poster' => null,
-        ],
-        [
-            'slug' => 'abbas-ali', 'photo' => 'staff/abbas-ali', 'group' => 'staff', 'name' => 'Md. Abbas Ali',
-            'role' => 'Security Guard', 'department' => 'Support Services',
             'education' => [], 'experience' => null, 'bio' => null, 'video' => null, 'poster' => null,
         ],
     ],

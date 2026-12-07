@@ -5,7 +5,6 @@
 
 @php
     $ver = fn (string $path) => asset($path) . '?v=' . (@filemtime(public_path($path)) ?: '1');
-    $leaders = collect(config('faculty.leadership', []));
     $depts = $people->pluck('department')->filter()->unique()->values();
 @endphp
 
@@ -24,28 +23,7 @@
     'media'   => ['type' => 'collage', 'images' => ['campus/teachers-hero-1', 'campus/teachers-hero-2']],
 ])
 
-{{-- Academic leadership --}}
-@if ($leaders->isNotEmpty())
-<section class="lead-strip" aria-label="Academic leadership">
-    <div class="container">
-        @foreach ($leaders as $l)
-            <a href="{{ route($l['route']) }}" class="lead-card" data-reveal>
-                @include('frontend.partials.portrait', ['name' => $l['name'], 'image' => $l['poster'] ?? null, 'class' => 'lead-photo', 'sizes' => '160px'])
-                <span class="lead-body">
-                    <span class="eyebrow eyebrow--plain">Academic leadership</span>
-                    <strong>{{ $l['name'] }}</strong>
-                    <span class="lead-role">{{ $l['role'] }}, Maestro Crown School &amp; College</span>
-                    @if (!empty($l['quote']))<span class="lead-quote">“{{ $l['quote'] }}”</span>@endif
-                    @if (!empty($l['credentials']))
-                        <span class="lead-creds">@foreach ($l['credentials'] as $c)<span>{{ $c }}</span>@endforeach</span>
-                    @endif
-                </span>
-                <span class="lead-cta">Read the Principal’s message <i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-        @endforeach
-    </div>
-</section>
-@endif
+@include('frontend.partials.lead-strip', ['label' => 'Academic leadership'])
 
 <section class="people section-pad" aria-labelledby="people-title" data-filterable>
     <div class="container">

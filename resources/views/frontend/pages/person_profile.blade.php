@@ -5,7 +5,7 @@
     $p = $person;
     $isStaff = $group === 'staff';
     $listRoute = $isStaff ? 'frontend.staff_info' : 'frontend.teacher_info';
-    $listLabel = $isStaff ? 'Staff' : 'Teachers';
+    $listLabel = $isStaff ? 'Administration' : 'Teachers';
     $dept = $p['department'] ?? null;
     $photo = $p['photo'] ?? $p['poster'] ?? null;
     $hasPoster = !empty($photo);
@@ -54,7 +54,7 @@
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                 <span aria-current="page">{{ $p['name'] }}</span>
             </nav>
-            <span class="eyebrow" data-reveal>{{ $p['tag'] ?? ($isStaff ? 'Our staff' : 'Our faculty') }}</span>
+            <span class="eyebrow" data-reveal>{{ $p['tag'] ?? ($isStaff ? 'Administration' : 'Our faculty') }}</span>
             <h1 class="pf-name" id="pf-name" data-split>{{ implode(' ', $words) }} <em>{{ $last }}</em></h1>
             <p class="pf-role" data-reveal>{{ $p['role'] }}@if ($dept && !\Illuminate\Support\Str::contains($p['role'], $dept)) <span aria-hidden="true">·</span> {{ $dept }}@endif</p>
             <p class="pf-lead" data-reveal>{{ $lead }}</p>
@@ -62,7 +62,7 @@
                 @if ($tel)
                     <a href="{{ $tel }}" class="btn btn-primary btn-lg" data-magnetic><i class="fa-solid fa-phone"></i> {{ $phone }}</a>
                 @endif
-                <a href="{{ route($listRoute) }}" class="btn btn-outline btn-lg"><i class="fa-solid fa-arrow-left"></i> All {{ strtolower($listLabel) }}</a>
+                <a href="{{ route($listRoute) }}" class="btn btn-outline btn-lg"><i class="fa-solid fa-arrow-left"></i> {{ $isStaff ? 'Administration team' : 'All teachers' }}</a>
             </div>
         </div>
 
@@ -77,7 +77,7 @@
                 @if ($years)
                     <span><strong>{{ $years }}+ years</strong>of teaching experience</span>
                 @else
-                    <span><strong>{{ $dept ?? ($isStaff ? 'Our staff' : 'Our faculty') }}</strong>Maestro Crown School &amp; College</span>
+                    <span><strong>{{ $dept ?? ($isStaff ? 'Administration' : 'Our faculty') }}</strong>Maestro Crown School &amp; College</span>
                 @endif
             </figcaption>
         </figure>
@@ -190,7 +190,7 @@
                 <span class="eyebrow">{{ $isStaff ? 'Our team' : 'Our faculty' }}</span>
                 <h2 class="sec-title" id="tp-more-title">Meet more of <em>{{ $isStaff ? 'our team' : 'our teachers' }}</em></h2>
             </div>
-            <a href="{{ route($listRoute) }}" class="link-arrow">All {{ strtolower($listLabel) }} <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ route($listRoute) }}" class="link-arrow">{{ $isStaff ? 'Administration team' : 'All teachers' }} <i class="fa-solid fa-arrow-right"></i></a>
         </header>
         <div class="pc-grid pc-grid--compact" data-stagger>
             @foreach ($others->take(4) as $o)
