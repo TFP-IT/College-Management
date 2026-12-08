@@ -22,7 +22,7 @@ class CmsApiController extends Controller
     public function notices(): JsonResponse
     {
         return $this->ok(
-            CmsNotice::live()->get()->map(fn ($n) => ['id' => $n->id, 'title' => $n->title, 'body' => $n->body, 'publish_on' => $n->publish_on?->toDateString(), 'expires_on' => $n->expires_on?->toDateString()]),
+            CmsNotice::live()->get()->map(fn ($n) => ['id' => $n->id, 'title' => $n->title, 'body' => $n->body, 'publish_on' => $n->publish_on?->toDateString(), 'expires_on' => $n->expires_on?->toDateString(), 'attachment' => $n->hasAttachment() ? ['name' => $n->attachment_name, 'size' => $n->attachment_size, 'url' => $n->attachmentUrl()] : null]),
             'Notices retrieved.'
         );
     }

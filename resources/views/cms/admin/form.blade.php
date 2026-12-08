@@ -35,7 +35,7 @@
                         {{ $name === 'is_active' ? 'Open for applications (visible on the website)' : 'Published (visible on the website)' }}
                     </label>
                 @else
-                    <label for="{{ $id }}" class="block text-sm font-semibold text-slate-700 mb-1">{{ ucfirst(str_replace('_', ' ', $name)) }}</label>
+                    <label for="{{ $id }}" class="block text-sm font-semibold text-slate-700 mb-1">{{ $type === 'document' ? 'Attachment' : ucfirst(str_replace('_', ' ', $name)) }}</label>
 
                     @if($type === 'textarea' || $type === 'html')
                         <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $type === 'html' ? 12 : 4 }}"
@@ -53,6 +53,15 @@
                         <input id="{{ $id }}" type="file" name="{{ $name === 'image' ? 'image' : 'photo' }}" accept="image/*" class="block text-sm">
                         @if($item && ($item->image_url ?? $item->photo_url ?? null))
                             <img src="{{ $item->image_url ?? $item->photo_url }}" alt="Current image" class="mt-2 h-24 rounded-lg border border-slate-200">
+                        @endif
+                    @elseif($type === 'document')
+                        <input id="{{ $id }}" type="file" name="attachment" accept=".{{ str_replace(',', ',.', \App\Modules\Cms\Models\CmsNotice::ATTACHMENT_MIMES) }}" class="block text-sm">
+                        <p class="text-xs text-slate-500 mt-1">Optional. PDF, Word, Excel, PowerPoint or image, up to {{ \App\Modules\Cms\Models\CmsNotice::ATTACHMENT_MAX_KB / 1024 }} MB. Visitors download it from the notice board.</p>
+                        @if($item?->hasAttachment())
+                            <div class="mt-2 flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+                                <a href="{{ $item->attachmentUrl() }}" class="font-semibold text-brand-700 hover:underline truncate">{{ $item->attachment_name }}</a>
+                                <label class="inline-flex items-center gap-2 text-xs text-slate-600 shrink-0"><input type="checkbox" name="remove_attachment" value="1" class="rounded border-slate-300"> Remove</label>
+                            </div>
                         @endif
                     @elseif($type === 'number')
                         <input id="{{ $id }}" type="number" min="0" step="any" name="{{ $name }}" value="{{ $value ?? 0 }}" class="w-full rounded-lg border-slate-300 text-sm">

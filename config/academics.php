@@ -76,6 +76,80 @@ return [
     ],
 
     /*
+    | HSC weekly class routine (Class Routine page), transcribed from the
+    | principal's signed routine. Each cell lists subject keys; a cell with
+    | several keys is a parallel slot where each group goes to its own
+    | subject. Update `effective` whenever a new routine is issued.
+    */
+    'routine' => [
+        'effective' => '2026-09-24',
+        'timezone'  => 'Asia/Dhaka',
+        // kind: class | break · special = the extra session after the 7th period
+        'periods' => [
+            ['key' => 'p1', 'label' => '1st', 'start' => '09:00', 'end' => '09:40'],
+            ['key' => 'p2', 'label' => '2nd', 'start' => '09:40', 'end' => '10:20'],
+            ['key' => 'p3', 'label' => '3rd', 'start' => '10:20', 'end' => '11:00'],
+            ['key' => 'p4', 'label' => '4th', 'start' => '11:00', 'end' => '11:40'],
+            ['key' => 'br', 'label' => 'Break', 'start' => '11:40', 'end' => '12:10', 'kind' => 'break'],
+            ['key' => 'p5', 'label' => '5th', 'start' => '12:10', 'end' => '12:50'],
+            ['key' => 'p6', 'label' => '6th', 'start' => '12:50', 'end' => '13:25'],
+            ['key' => 'p7', 'label' => '7th', 'start' => '13:25', 'end' => '14:05'],
+            ['key' => 'sp', 'label' => 'Special', 'start' => '14:05', 'end' => '14:35', 'special' => true],
+        ],
+        'days' => ['sun' => 'Sunday', 'mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday'],
+        'groups' => [
+            'sci' => 'Science',
+            'bus' => 'Business Studies',
+            'hum' => 'Humanities',
+        ],
+        // groups: which HSC groups take the subject ('all' = compulsory) · lab: practical session
+        'subjects' => [
+            'ban'      => ['name' => 'Bangla',                    'groups' => 'all', 'icon' => 'fa-book'],
+            'eng'      => ['name' => 'English',                   'groups' => 'all', 'icon' => 'fa-language'],
+            'ict'      => ['name' => 'ICT',                       'groups' => 'all', 'icon' => 'fa-laptop-code'],
+            'phy'      => ['name' => 'Physics',                   'groups' => ['sci']],
+            'che'      => ['name' => 'Chemistry',                 'groups' => ['sci']],
+            'bio'      => ['name' => 'Biology',                   'groups' => ['sci']],
+            'hm'       => ['name' => 'Higher Mathematics',        'short' => 'Higher Math',  'groups' => ['sci']],
+            'acc'      => ['name' => 'Accounting',                'groups' => ['bus']],
+            'fin'      => ['name' => 'Finance, Banking & Insurance', 'short' => 'Finance', 'groups' => ['bus']],
+            'bom'      => ['name' => 'Business Organisation & Management', 'short' => 'Business Org.', 'groups' => ['bus']],
+            'civ'      => ['name' => 'Civics & Good Governance',  'short' => 'Civics',       'groups' => ['hum']],
+            'isl'      => ['name' => 'Islamic History & Culture', 'short' => 'Islamic History', 'groups' => ['hum']],
+            'sw'       => ['name' => 'Social Work',               'groups' => ['hum']],
+            'eco'      => ['name' => 'Economics',                 'groups' => ['bus', 'hum']],
+            'agr'      => ['name' => 'Agriculture',               'groups' => ['sci', 'bus', 'hum'], 'optional' => true],
+            'hm_lab'   => ['name' => 'Higher Mathematics practical', 'short' => 'Higher Math practical', 'groups' => ['sci'], 'lab' => true],
+            'phy_lab'  => ['name' => 'Physics practical',         'groups' => ['sci'], 'lab' => true],
+            'che_lab'  => ['name' => 'Chemistry practical',       'groups' => ['sci'], 'lab' => true],
+            'bio_lab'  => ['name' => 'Biology practical',         'groups' => ['sci'], 'lab' => true],
+        ],
+        // Order of every row: p1 p2 p3 p4 | p5 p6 p7 special (the break is shared)
+        'classes' => [
+            'xi' => [
+                'label' => 'Class XI', 'short' => 'XI', 'note' => 'HSC 1st year',
+                'week' => [
+                    'sun' => [['ban'], ['phy', 'acc', 'civ'], ['eng'], ['bio', 'fin', 'sw'], ['ict'], ['che', 'bom', 'isl'], ['hm', 'agr', 'eco'], ['eng']],
+                    'mon' => [['eng'], ['phy', 'acc', 'civ'], ['ban'], ['hm', 'agr', 'eco'], ['ict'], ['che', 'bom', 'isl'], ['bio', 'bio_lab'], ['phy', 'acc', 'civ']],
+                    'tue' => [['ict'], ['phy', 'acc', 'civ'], ['eng'], ['bio', 'fin', 'sw'], ['ban'], ['che', 'bom', 'isl'], ['hm', 'agr', 'eco'], ['ict']],
+                    'wed' => [['ban'], ['phy', 'acc', 'civ'], ['eng'], ['bio', 'fin', 'sw'], ['ict'], ['che', 'bom', 'isl'], ['hm', 'phy_lab'], ['hm', 'agr', 'eco']],
+                    'thu' => [['eng'], ['phy', 'acc', 'civ'], ['ict'], ['bio', 'fin', 'sw'], ['ban'], ['che', 'bom', 'isl'], ['hm', 'agr', 'eco'], ['che', 'bom', 'isl']],
+                ],
+            ],
+            'xii' => [
+                'label' => 'Class XII', 'short' => 'XII', 'note' => 'HSC 2nd year',
+                'week' => [
+                    'sun' => [['hm', 'agr', 'eco'], ['ict'], ['che', 'bom', 'isl'], ['ban'], ['phy', 'acc', 'civ'], ['eng'], ['bio', 'fin', 'sw'], ['ict']],
+                    'mon' => [['bio', 'fin', 'sw'], ['ict'], ['che', 'bom', 'isl'], ['eng'], ['phy', 'acc', 'civ'], ['ban'], ['hm_lab', 'agr', 'eco'], ['che', 'bom', 'isl']],
+                    'tue' => [['bio', 'fin', 'sw'], ['ban'], ['che', 'bom', 'isl'], ['ict'], ['phy', 'acc', 'civ'], ['eng'], ['hm', 'phy_lab'], ['phy', 'acc', 'civ']],
+                    'wed' => [['bio', 'fin', 'sw'], ['ict'], ['che', 'bom', 'isl'], ['ban'], ['phy', 'acc', 'civ'], ['eng'], ['hm', 'che_lab'], ['ict']],
+                    'thu' => [['hm', 'agr', 'eco'], ['ban'], ['che', 'bom', 'isl'], ['eng'], ['phy', 'acc', 'civ'], ['ict'], ['bio', 'bio_lab'], ['eng']],
+                ],
+            ],
+        ],
+    ],
+
+    /*
     | HSC subject structure (Programs page). Every group shares the compulsory
     | subjects; each group adds its own subjects; Agriculture is offered as an
     | optional subject in all three groups.

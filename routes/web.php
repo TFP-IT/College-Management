@@ -80,9 +80,11 @@ Route::controller(App\Http\Controllers\FrontendPageController::class)->group(fun
     Route::get('/administration', 'staffInfo')->name('frontend.staff_info');
     Route::get('/administration/{slug}', 'staffProfile')->where('slug', '[a-z0-9-]+')->name('frontend.staff_profile');
     Route::get('/academic-calendar', 'academicCalendar')->name('frontend.academic_calendar');
+    Route::get('/class-routine', 'classRoutine')->name('frontend.class_routine');
     Route::get('/programs', 'programs')->name('frontend.programs');
     Route::get('/research-development', 'research')->name('frontend.research');
     Route::get('/notice', 'noticeBoard')->name('frontend.notice_board');
+    Route::get('/notice/{id}/download', 'noticeDownload')->whereUuid('id')->middleware('throttle:60,1')->name('frontend.notice_download');
     Route::get('/admission', 'admission')->name('frontend.admission');
     Route::get('/gallery', 'gallery')->name('frontend.gallery');
     Route::get('/contact', 'contact')->name('frontend.contact');

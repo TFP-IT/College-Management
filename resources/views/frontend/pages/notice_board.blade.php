@@ -8,7 +8,6 @@
     $mc = config('landing');
     $dateOf = fn ($n) => $n->publish_on ?? $n->created_at;
     $isNew = fn ($n) => $dateOf($n) && $dateOf($n)->gt(now()->subDays(7));
-    $newCount = $notices->filter($isNew)->count();
 @endphp
 
 @push('styles')
@@ -22,12 +21,11 @@
     'eyebrow' => 'Notice board',
     'title'   => 'News &amp; notices, <em>straight from campus</em>',
     'lead'    => 'Official circulars, exam routines, results and announcements from the Maestro Crown School & College office, all in one place.',
-    'chips'   => array_values(array_filter([$notices->count() . ' ' . \Illuminate\Support\Str::plural('notice', $notices->count()), $newCount ? $newCount . ' new this week' : null, 'Updated by the MCC office'])),
     'actions' => [
         ['label' => 'Latest notices', 'href' => '#notices', 'icon' => 'fa-arrow-down', 'style' => 'primary'],
         ['label' => 'Academic calendar', 'href' => route('frontend.academic_calendar'), 'style' => 'outline'],
     ],
-    'media'   => ['type' => 'collage', 'images' => ['campus/admission-poster-2026-27', 'campus/hsc-result-2026'], 'badge' => [$notices->count(), \Illuminate\Support\Str::plural('notice', $notices->count()) . '<br>published']],
+    'media'   => ['type' => 'collage', 'images' => ['campus/admission-poster-2026-27', 'campus/hsc-result-2026']],
 ])
 
 <section class="nb section-pad" id="notices" aria-label="Notices">
@@ -53,7 +51,7 @@
                 <ol class="nb-list">
                     @foreach ($notices as $i => $n)
                         @php $d = $dateOf($n); $body = trim((string) $n->body); $long = mb_strlen($body) > 220; @endphp
-                        <li class="notice {{ $i === 0 ? 'notice--latest' : '' }}" data-reveal data-fitem data-type="all" data-search="{{ mb_strtolower($n->title . ' ' . $body) }}">
+                        <li class="notice {{ $i === 0 ? 'notice--latest' : '' }}" data-reveal data-fitem data-type="all" data-search="{{ mb_strtolower($n->title . ' ' . $body . ' ' . $n->attachment_name) }}">
                             <div class="notice-date" aria-hidden="true">
                                 <strong>{{ $d?->format('d') }}</strong>
                                 <span>{{ $d?->format('M') }}</span>
@@ -77,6 +75,17 @@
                                     </details>
                                 @elseif ($body)
                                     <p class="notice-full">{{ $body }}</p>
+                                @endif
+                                @if ($n->hasAttachment())
+                                    @php $kind = $n->attachmentKind(); @endphp
+                                    <a href="{{ $n->attachmentUrl() }}" class="notice-file notice-file--{{ $kind }}" download aria-label="Download {{ $n->attachment_name }}{{ $n->attachmentSizeLabel() ? ', ' . $n->attachmentSizeLabel() : '' }}">
+                                        <span class="notice-file-icon" aria-hidden="true"><i class="fa-solid fa-file"></i><b>{{ strtoupper($n->attachmentExtension()) }}</b></span>
+                                        <span class="notice-file-meta">
+                                            <strong>{{ $n->attachment_name }}</strong>
+                                            <span>{{ strtoupper($n->attachmentExtension()) }}@if ($n->attachmentSizeLabel()) · {{ $n->attachmentSizeLabel() }}@endif</span>
+                                        </span>
+                                        <span class="notice-file-cta"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download</span></span>
+                                    </a>
                                 @endif
                             </article>
                         </li>

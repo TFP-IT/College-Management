@@ -30,8 +30,8 @@ class CmsAdminController extends Controller
             'notices' => [
                 'label' => 'Notices',
                 'model' => CmsNotice::class,
-                'fields' => ['title' => 'text', 'body' => 'textarea', 'publish_on' => 'date', 'expires_on' => 'date', 'is_published' => 'checkbox'],
-                'columns' => ['title', 'publish_on', 'expires_on', 'is_published'],
+                'fields' => ['title' => 'text', 'body' => 'textarea', 'attachment' => 'document', 'publish_on' => 'date', 'expires_on' => 'date', 'is_published' => 'checkbox'],
+                'columns' => ['title', 'attachment_name', 'publish_on', 'expires_on', 'is_published'],
             ],
             'gallery' => [
                 'label' => 'Gallery',
@@ -166,6 +166,9 @@ class CmsAdminController extends Controller
                 Storage::disk('public')->delete($item->{$column});
             }
         }
+        if ($item instanceof CmsNotice && $item->hasAttachment()) {
+            Storage::disk(CmsNotice::ATTACHMENT_DISK)->delete($item->attachment_path);
+        }
         $item->delete();
         $audit->record("cms_{$key}_deleted", $id, [], [], $request->user(), 'cms');
 
@@ -177,7 +180,9 @@ class CmsAdminController extends Controller
         $rules = match ($key) {
             'notices' => [
                 'title' => 'required|string|max:255',
-                'body' => 'required|string|max:5000',
+                'body' => ($item?->hasAttachment() ? 'nullable' : 'required_without:attachment|nullable') . '|string|max:5000',
+                'attachment' => 'nullable|file|mimes:' . CmsNotice::ATTACHMENT_MIMES . '|max:' . CmsNotice::ATTACHMENT_MAX_KB,
+                'remove_attachment' => 'nullable|boolean',
                 'publish_on' => 'nullable|date',
                 'expires_on' => 'nullable|date|after_or_equal:publish_on',
                 'is_published' => 'nullable|boolean',
@@ -231,6 +236,10 @@ class CmsAdminController extends Controller
             $data['updated_by'] = $request->user()?->id;
         }
 
+        if ($key === 'notices') {
+            $data = $this->noticeAttachment($request, $data, $item);
+        }
+
         foreach (['image' => ['gallery', 'image_path'], 'photo' => ['staff', 'photo_path']] as $field => [$resourceKey, $column]) {
             if ($key === $resourceKey && $request->hasFile($field)) {
                 if ($item && $item->{$column}) {
@@ -240,6 +249,30 @@ class CmsAdminController extends Controller
             }
             unset($data[$field]);
         }
+
+        return $data;
+    }
+
+    /** Store a new notice file (replacing the old one), or drop it when "remove" is ticked. */
+    private function noticeAttachment(Request $request, array $data, ?CmsNotice $item): array
+    {
+        $disk = Storage::disk(CmsNotice::ATTACHMENT_DISK);
+        $drop = fn () => $item?->hasAttachment() ? $disk->delete($item->attachment_path) : null;
+
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $drop();
+            $data['attachment_path'] = $file->store(CmsNotice::ATTACHMENT_DIR, CmsNotice::ATTACHMENT_DISK);
+            $data['attachment_name'] = $file->getClientOriginalName();
+            $data['attachment_mime'] = $file->getMimeType();
+            $data['attachment_size'] = $file->getSize();
+        } elseif ($request->boolean('remove_attachment')) {
+            $drop();
+            $data = array_merge($data, ['attachment_path' => null, 'attachment_name' => null, 'attachment_mime' => null, 'attachment_size' => null]);
+        }
+
+        $data['body'] = (string) ($data['body'] ?? '');
+        unset($data['attachment'], $data['remove_attachment']);
 
         return $data;
     }

@@ -15,7 +15,6 @@ class CmsSeeder extends Seeder
     public function run(): void
     {
         $notices = [
-            ['title' => 'Routine of Test Examination - 2026: Class XII students', 'body' => 'The routine for the upcoming Test Examination for Class XII students has been published. All students are advised to download the routine and prepare accordingly.'],
             ['title' => 'HSC Admission 2026 is now open', 'body' => 'Admission for the HSC batch of 2026 is currently ongoing. Interested candidates are requested to apply through the online portal or visit the college campus.'],
         ];
         foreach ($notices as $n) {

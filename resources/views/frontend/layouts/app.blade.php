@@ -123,6 +123,7 @@
                         <div class="mc-menu">
                             <a href="{{ route('frontend.programs') }}"><i class="fa-solid fa-layer-group"></i> Programs</a>
                             <a href="{{ route('frontend.academic_calendar') }}"><i class="fa-regular fa-calendar"></i> Academic Calendar</a>
+                            <a href="{{ route('frontend.class_routine') }}"><i class="fa-regular fa-clock"></i> Class Routine</a>
                             <a href="{{ route('frontend.research') }}"><i class="fa-solid fa-robot"></i> Research &amp; Development</a>
                             <a href="{{ route('frontend.notice_board') }}"><i class="fa-regular fa-bell"></i> Notice Board</a>
                         </div>
@@ -175,6 +176,7 @@
                     <div class="mc-drawer-sub">
                         <a href="{{ route('frontend.programs') }}">Programs</a>
                         <a href="{{ route('frontend.academic_calendar') }}">Academic Calendar</a>
+                        <a href="{{ route('frontend.class_routine') }}">Class Routine</a>
                         <a href="{{ route('frontend.research') }}">Research &amp; Development</a>
                         <a href="{{ route('frontend.notice_board') }}">Notice Board</a>
                     </div>
@@ -248,6 +250,7 @@
                         <li><a href="{{ route('frontend.about') }}">About MCC</a></li>
                         <li><a href="{{ route('frontend.programs') }}">Programs</a></li>
                         <li><a href="{{ route('frontend.academic_calendar') }}">Academic Calendar</a></li>
+                        <li><a href="{{ route('frontend.class_routine') }}">Class Routine</a></li>
                         <li><a href="{{ route('frontend.research') }}">Research &amp; Development</a></li>
                         <li><a href="{{ route('frontend.notice_board') }}">Notice Board</a></li>
                         <li><a href="{{ route('frontend.gallery') }}">Gallery</a></li>

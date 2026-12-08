@@ -8,6 +8,7 @@ use App\Modules\Cms\Models\CmsNotice;
 use App\Modules\Cms\Models\CmsPage;
 use App\Modules\Cms\Models\CmsStaffMember;
 use App\Modules\Cms\Support\Sanitizer;
+use Illuminate\Support\Facades\Storage;
 
 class FrontendPageController extends Controller
 {
@@ -79,6 +80,20 @@ class FrontendPageController extends Controller
         ]);
     }
 
+    /** Download a live notice's attachment under its original file name. */
+    public function noticeDownload(string $id)
+    {
+        $notice = CmsNotice::live()->whereKey($id)->whereNotNull('attachment_path')->firstOrFail();
+        $disk = Storage::disk(CmsNotice::ATTACHMENT_DISK);
+        abort_unless($disk->exists($notice->attachment_path), 404);
+
+        return $disk->download($notice->attachment_path, $notice->attachment_name ?: basename($notice->attachment_path), [
+            'Content-Type' => $notice->attachment_mime ?: 'application/octet-stream',
+            'Cache-Control' => 'public, max-age=3600',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
     public function gallery()
     {
         return view('frontend.pages.gallery', [
@@ -88,6 +103,7 @@ class FrontendPageController extends Controller
 
     public function chairmanProfile() { return view('frontend.pages.chairman_profile'); }
     public function academicCalendar() { return view('frontend.pages.academic_calendar'); }
+    public function classRoutine() { return view('frontend.pages.class_routine'); }
     public function research() { return view('frontend.pages.research'); }
     public function admission() { return $this->pageOr('admission', 'frontend.pages.admission'); }
 
