@@ -25,6 +25,17 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // School admins (role 1 = super admin, 2 = admin) run the public website content (notices,
+        // gallery, staff, pages). This does not need Spatie roles, which this branch's User model
+        // does not use. Every other ability falls through to the normal checks.
+        Gate::before(function ($user, string $ability) {
+            if ($ability === 'cms.manage'
+                && in_array((int) $user->role_id, [1, 2], true)
+                && $user->account_status !== 'disable') {
+                return true;
+            }
+
+            return null;
+        });
     }
 }
