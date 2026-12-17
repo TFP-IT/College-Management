@@ -22,9 +22,13 @@
     <meta property="og:site_name" content="Maestro Crown School & College">
     <meta property="og:title" content="@yield('title', 'Maestro Crown School & College | Admission ' . $mc['session'] . ' Open')">
     <meta property="og:description" content="School (Play Group–Class 9) and College (HSC) admission {{ $mc['session'] }} is open. Apply in the MCC Hello Future app.">
-    <meta property="og:image" content="{{ asset('frontend/mcc/img/campus/classroom-hall-1.jpg') }}">
+    <meta property="og:image" content="{{ $ver('frontend/mcc/img/og-image.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Maestro Crown School & College logo">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $ver('frontend/mcc/img/og-image.jpg') }}">
 
     {{-- Enable JS-only (pre-animation) states before first paint; restore dismissed announcement. --}}
     <script>
