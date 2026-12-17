@@ -82,7 +82,7 @@
 
         <aside class="letter-aside">
             <div class="author-card" data-reveal>
-                @include('frontend.partials.portrait', ['name' => $name, 'image' => 'campus/chief-coordinator-face', 'class' => 'author-photo', 'sizes' => '96px'])
+                @include('frontend.partials.portrait', ['name' => $name, 'image' => 'campus/chief-coordinator-face', 'class' => 'author-photo', 'sizes' => '150px'])
                 <strong>{{ $name }}</strong>
                 <span>Chief Coordinator<br>Maestro Crown School &amp; College</span>
             </div>

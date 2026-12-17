@@ -86,7 +86,7 @@
 
         <aside class="letter-aside">
             <div class="author-card" data-reveal>
-                @include('frontend.partials.portrait', ['name' => 'Md. Shoeb Khan', 'image' => 'campus/principal', 'class' => 'author-photo', 'sizes' => '96px'])
+                @include('frontend.partials.portrait', ['name' => 'Md. Shoeb Khan', 'image' => 'campus/principal', 'class' => 'author-photo', 'sizes' => '150px'])
                 <strong>Md. Shoeb Khan</strong>
                 <span>Principal<br>Maestro Crown School & College</span>
                 <span class="author-years"><strong>30</strong> years in education</span>

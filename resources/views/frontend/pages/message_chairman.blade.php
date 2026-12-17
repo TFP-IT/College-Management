@@ -59,7 +59,7 @@
 
         <aside class="letter-aside">
             <div class="author-card" data-reveal>
-                @include('frontend.partials.portrait', ['name' => 'Dr. Kamrul Ahsan', 'image' => 'campus/chairman-face', 'class' => 'author-photo', 'sizes' => '96px'])
+                @include('frontend.partials.portrait', ['name' => 'Dr. Kamrul Ahsan', 'image' => 'campus/chairman-face', 'class' => 'author-photo', 'sizes' => '150px'])
                 <strong>Dr. Kamrul Ahsan <abbr class="postnominal" title="Fellow of the Royal Society of Arts">FRSA</abbr></strong>
                 <span>Founder &amp; Chairman, Maestro Crown School &amp; College<br>Global Chairman, Versatilo Group</span>
                 <a href="{{ route('frontend.chairman_profile') }}" class="link-arrow">Full profile <i class="fa-solid fa-arrow-right"></i></a>

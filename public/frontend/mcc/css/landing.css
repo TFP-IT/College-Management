@@ -278,7 +278,7 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
 .about-quote blockquote { font-family: var(--f-display); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--mc-ink); margin-bottom: 16px; }
 .about-quote figcaption { display: flex; align-items: center; gap: 12px; font-size: .84rem; color: var(--mc-muted); }
 .about-quote figcaption strong { display: block; color: var(--mc-ink); font-size: .95rem; }
-.about-quote-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center; border: 2px solid var(--mc-gold); }
+.about-quote-img { width: 62px; height: 62px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: center; border: 2px solid var(--mc-gold); }
 
 /* ── Why MCC bento ───────────────────────────────────────────────────── */
 .why { background: linear-gradient(180deg, var(--mc-bg), #fff); }
@@ -466,7 +466,7 @@ html.intro-hide-name .mc-header .mc-brand-name { visibility: hidden; animation: 
 .leader-card blockquote { font-family: var(--f-display); font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; color: var(--mc-ink); }
 .leader-card figcaption { display: flex; align-items: center; gap: 14px; font-size: .84rem; color: var(--mc-muted); }
 .leader-card figcaption strong { display: block; color: var(--mc-ink); font-size: 1rem; }
-.leader-avatar { width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px var(--mc-bg), 0 0 0 5px var(--mc-gold), 0 0 24px rgba(212, 175, 55, .45); }
+.leader-avatar { width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px var(--mc-bg), 0 0 0 5px var(--mc-gold), 0 0 24px rgba(212, 175, 55, .45); }
 .leader-avatar picture { display: contents; }
 .leader-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .leader-initials { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--mc-brand), var(--mc-brand-700)); color: #fff; font-family: var(--f-display); font-size: 1.3rem; }
