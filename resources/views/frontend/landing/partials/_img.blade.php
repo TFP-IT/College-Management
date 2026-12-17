@@ -14,12 +14,14 @@
     $hasWebp = file_exists(public_path($base . '.webp'));
     $hasSm = file_exists(public_path($base . '-sm.webp'));
     [$w, $h] = @getimagesize(public_path($jpg)) ?: [1200, 800];
+    // ?v=mtime: a replaced photo (same file name) shows at once instead of the browser's cached copy.
+    $v = fn (string $p) => asset($p) . '?v=' . (@filemtime(public_path($p)) ?: '1');
     $srcset = $hasSm
-        ? asset($base . '-sm.webp') . ' 720w, ' . asset($base . '.webp') . ' ' . $w . 'w'
-        : ($hasWebp ? asset($base . '.webp') : null);
+        ? $v($base . '-sm.webp') . ' 720w, ' . $v($base . '.webp') . ' ' . $w . 'w'
+        : ($hasWebp ? $v($base . '.webp') : null);
 @endphp
 <picture>
     @if ($srcset)<source type="image/webp" srcset="{{ $srcset }}" @if($hasSm) sizes="{{ $sizes ?? '(max-width: 768px) 100vw, 50vw' }}" @endif>@endif
-    <img src="{{ asset($jpg) }}" alt="{{ $alt ?? '' }}" width="{{ $w }}" height="{{ $h }}"
+    <img src="{{ $v($jpg) }}" alt="{{ $alt ?? '' }}" width="{{ $w }}" height="{{ $h }}"
          class="{{ $class ?? '' }}" decoding="async" @if(empty($eager)) loading="lazy" @else fetchpriority="high" @endif>
 </picture>
