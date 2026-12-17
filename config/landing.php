@@ -202,6 +202,13 @@ return [
             'route' => 'frontend.message_chairman',
         ],
         [
+            'name'  => 'Rifatul Haque Shawon',
+            'role'  => 'Chief Coordinator',
+            'quote' => 'The future is not simply something we prepare our students to enter; it is something we empower them to create.',
+            'image' => 'campus/chief-coordinator-face',
+            'route' => 'frontend.message_chief_coordinator',
+        ],
+        [
             'name'  => 'Md. Shoeb Khan',
             'role'  => 'Principal',
             'quote' => 'I believe education is the foundation of a brighter future. Our goal is to nurture students into confident, capable and responsible individuals.',

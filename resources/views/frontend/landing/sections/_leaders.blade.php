@@ -6,7 +6,7 @@
         </header>
         <div class="leader-grid">
             @foreach ($mc['leaders'] as $i => $l)
-                <figure class="leader-card" data-reveal="{{ $i % 2 ? 'right' : 'left' }}">
+                <figure class="leader-card" data-reveal>
                     <i class="fa-solid fa-quote-left leader-mark" aria-hidden="true"></i>
                     <blockquote>{{ $l['quote'] }}</blockquote>
                     <figcaption>
@@ -17,7 +17,7 @@
                                 <span class="leader-initials">{{ collect(explode(' ', str_replace(['Dr. ', 'Md. '], '', $l['name'])))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}</span>
                             @endif
                         </span>
-                        <span><strong>{{ $l['name'] }}</strong>{{ $l['role'] }}, Maestro Crown School & College</span>
+                        <span class="leader-who"><strong>{{ $l['name'] }}</strong>{{ $l['role'] }}</span>
                         <a href="{{ route($l['route']) }}" class="leader-link" aria-label="Read the full message from {{ $l['name'] }}"><i class="fa-solid fa-arrow-right"></i></a>
                     </figcaption>
                 </figure>
