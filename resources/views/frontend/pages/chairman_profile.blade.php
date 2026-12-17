@@ -255,7 +255,7 @@
 <section class="pf-vision" aria-labelledby="pf-vision-title">
     <div class="pf-vision-bg" aria-hidden="true"></div>
     <div class="container pf-vision-inner">
-        <img src="{{ asset('frontend/mcc/img/logo-256.webp') }}" alt="" width="88" height="88" class="pf-vision-crest" data-reveal>
+        <img src="{{ asset('frontend/mcc/img/logo-512.webp') }}" alt="" width="236" height="236" class="pf-vision-crest" data-reveal>
         <span class="eyebrow eyebrow--light" id="pf-vision-title" data-reveal>His philosophy</span>
         <blockquote data-split>“{{ $ch['philosophy']['headline'][0] }} <em>{{ $ch['philosophy']['headline'][1] }}</em>”</blockquote>
         <p data-reveal>{{ $ch['name'] }}</p>
